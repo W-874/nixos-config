@@ -48,6 +48,18 @@
   # VMware
   virtualisation.vmware.guest.enable = true;
   hardware.graphics.enable = true;
+  
+  fileSystems."/home/walker874/Downloads" = {
+    device = ".host:/Downloads";
+    fsType = "fuse.vmhgfs-fuse";
+    options = [
+      "allow_other"
+      "uid=1000"
+      "gid=100"
+      "nofail"
+      "x-systemd.automount"
+    ];
+  };
 
   # Memory
   zramSwap.enable = true;

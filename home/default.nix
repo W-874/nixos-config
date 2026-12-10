@@ -6,6 +6,8 @@
     ./alacritty.nix
     ./fuzzel.nix
     ./niri.nix
+    ./development.nix
+    ./rime.nix
   ];
 
   home.username = "walker874";
@@ -42,6 +44,13 @@
   programs.starship = {
     enable = true;
     enableFishIntegration = true;
+  };
+
+  programs.google-chrome = {
+    enable = true;
+    commandLineArgs = [
+      "--ozone-platform=wayland"
+    ];
   };
 
   xdg.enable = true;

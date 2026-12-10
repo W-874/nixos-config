@@ -19,6 +19,9 @@
         ./hosts/work-vm/configuration.nix
 	./modules/desktop.nix
 	./modules/dms.nix
+	./modules/compatibility.nix
+	./modules/input-method.nix
+	./modules/clash-verge.nix
 
         home-manager.nixosModules.home-manager
 
