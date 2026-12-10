@@ -1,5 +1,5 @@
 
-{ config, pkgs, ... }:
+{ pkgs, ... }:
 
 {
   home.packages = with pkgs; [
@@ -9,8 +9,6 @@
     adwaita-icon-theme
   ];
 
-  xdg.configFile."niri/config.kdl".source = 
-    config.lib.file.mkOutOfStoreSymlink
-      "${config.home.homeDirectory}/nixos-config/home/niri.kdl";
+  xdg.configFile."niri/config.kdl".source = ./niri.kdl;
 }
 

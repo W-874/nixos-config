@@ -11,31 +11,22 @@
     };
   };
 
-  outputs = { self, nixpkgs, home-manager, ... }: {
-    nixosConfigurations.work-vm = nixpkgs.lib.nixosSystem {
-      system = "x86_64-linux";
-
-      modules = [
-        ./hosts/work-vm/configuration.nix
-	./modules/desktop.nix
-	./modules/dms.nix
-	./modules/compatibility.nix
-	./modules/input-method.nix
-	./modules/clash-verge.nix
-
-        home-manager.nixosModules.home-manager
-
-        {
-          home-manager = {
-            useGlobalPkgs = true;
-            useUserPackages = true;
-	    backupFileExtension = "backup";
-
-            users.walker874 = import ./home;
-          };
-        }
-      ];
+  outputs =
+    { nixpkgs, home-manager, ... }:
+    let
+      mkHost = hostModule: nixpkgs.lib.nixosSystem {
+        modules = [
+          ./modules/workstation.nix
+          home-manager.nixosModules.home-manager
+          hostModule
+        ];
+      };
+    in
+    {
+      nixosConfigurations = {
+        work-vm = mkHost ./hosts/work-vm/configuration.nix;
+        x230 = mkHost ./hosts/x230/configuration.nix;
+      };
     };
-  };
 }
 

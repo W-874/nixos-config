@@ -1,5 +1,5 @@
 
-{ config, pkgs, ... }:
+{ pkgs, ... }:
 
 {
   imports = [
@@ -10,8 +10,6 @@
     ./rime.nix
   ];
 
-  home.username = "walker874";
-  home.homeDirectory = "/home/walker874";
   home.stateVersion = "26.11";
 
   programs.home-manager.enable = true;
@@ -27,8 +25,6 @@
 
     shellAliases = {
       ll = "ls -lah";
-      rebuild = "sudo nixos-rebuild switch --flake ~/nixos-config#work-vm";
-      update = "nix flake update --flake ~/nixos-config";
     };
 
     interactiveShellInit = ''
