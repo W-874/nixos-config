@@ -41,20 +41,6 @@
   };
   programs.xfconf.enable = true;
 
-  environment.etc."greetd/gtkgreet.css".source = ./gtkgreet.css;
-  environment.etc."greetd/sway-config".text = ''
-    xwayland disable
-    output * bg #0d1117 solid_color
-    exec ${pkgs.gtkgreet}/bin/gtkgreet -l -s /etc/greetd/gtkgreet.css -c ${pkgs.niri}/bin/niri-session
-  '';
-  services.greetd = {
-    enable = true;
-    settings.default_session = {
-      command = "${pkgs.sway}/bin/sway --config /etc/greetd/sway-config";
-      user = "greeter";
-    };
-  };
-
   fonts.packages = [ pkgs.noto-fonts-cjk-serif ];
   environment.systemPackages = with pkgs; [
     libva-utils

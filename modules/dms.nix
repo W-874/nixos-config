@@ -6,6 +6,11 @@
     systemd.enable = true;
   };
 
+  services.displayManager.dux-greeter = {
+    enable = true;
+    compositor.name = "niri";
+  };
+
   services.upower.enable = true;
   services.power-profiles-daemon.enable = true;
 
