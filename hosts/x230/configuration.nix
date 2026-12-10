@@ -45,7 +45,7 @@
   environment.etc."greetd/sway-config".text = ''
     xwayland disable
     output * bg #0d1117 solid_color
-    exec ${pkgs.greetd.gtkgreet}/bin/gtkgreet -l -s /etc/greetd/gtkgreet.css -c ${pkgs.niri}/bin/niri-session
+    exec ${pkgs.gtkgreet}/bin/gtkgreet -l -s /etc/greetd/gtkgreet.css -c ${pkgs.niri}/bin/niri-session
   '';
   services.greetd = {
     enable = true;
