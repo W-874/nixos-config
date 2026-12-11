@@ -1,12 +1,8 @@
-{ config, pkgs, ... }:
+{ config, dotfilesDirectory, pkgs, ... }:
 
 {
   home.packages = [ pkgs.alacritty ];
 
-  xdg.configFile."alacritty/alacritty.toml".text = ''
-    [general]
-    import = [${builtins.toJSON "${config.xdg.configHome}/alacritty/dank-theme.toml"}]
-
-    ${builtins.readFile ./alacritty.toml}
-  '';
+  xdg.configFile."alacritty/alacritty.toml".source =
+    config.lib.file.mkOutOfStoreSymlink "${dotfilesDirectory}/home/alacritty.toml";
 }

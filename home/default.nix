@@ -1,5 +1,5 @@
 
-{ pkgs, ... }:
+{ config, lib, pkgs, ... }:
 
 {
   imports = [
@@ -11,6 +11,8 @@
   ];
 
   home.stateVersion = "26.11";
+
+  _module.args.dotfilesDirectory = lib.mkDefault "${config.home.homeDirectory}/nixos-config";
 
   programs.home-manager.enable = true;
 
