@@ -7,6 +7,7 @@
     ./compatibility.nix
     ./input-method.nix
     ./clash-verge.nix
+    ./yubikey.nix
   ];
 
   networking.networkmanager.enable = lib.mkDefault true;
@@ -23,7 +24,6 @@
     shell = pkgs.fish;
   };
 
-  programs.ssh.startAgent = true;
   services.openssh = {
     enable = lib.mkDefault true;
     settings = {
