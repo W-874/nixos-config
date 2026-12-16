@@ -25,6 +25,14 @@
   programs.fish = {
     enable = true;
 
+    shellAbbrs = {
+      nrs = "nh os switch";
+      nrb = "nh os build";
+      nrt = "nh os test";
+      nru = "nh os switch -u";
+      nri = "nh os info";
+    };
+
     shellAliases = {
       ll = "ls -lah";
     };
