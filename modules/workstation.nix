@@ -2,6 +2,7 @@
 
 {
   imports = [
+    ./store.nix
     ./desktop.nix
     ./dms.nix
     ./compatibility.nix
@@ -19,7 +20,7 @@
 
   programs.nh = {
     enable = true;
-    flake = "/home/walker874/nixos-config";
+    flake = lib.mkDefault "/home/walker874/nixos-config";
   };
 
   programs.fish.enable = true;
@@ -29,11 +30,13 @@
     shell = pkgs.fish;
   };
 
+  # Opt in on the host and provision authorized keys before remote deployment.
   services.openssh = {
-    enable = lib.mkDefault true;
+    enable = lib.mkDefault false;
     settings = {
       PermitRootLogin = lib.mkDefault "no";
-      PasswordAuthentication = lib.mkDefault true;
+      PasswordAuthentication = lib.mkDefault false;
+      KbdInteractiveAuthentication = lib.mkDefault false;
     };
   };
 
