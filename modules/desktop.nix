@@ -28,6 +28,7 @@
     playerctl
     pavucontrol
     libnotify
+    bibata-cursors
     polkit_gnome
   ];
 

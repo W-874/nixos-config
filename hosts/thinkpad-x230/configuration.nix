@@ -46,7 +46,6 @@
     xdg-user-dirs
     adw-gtk3
     papirus-icon-theme
-    bibata-cursors
     nwg-look
     mpv
     ffmpeg-full
