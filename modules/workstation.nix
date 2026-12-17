@@ -2,6 +2,7 @@
 
 {
   imports = [
+    ./store.nix
     ./desktop.nix
     ./dms.nix
     ./compatibility.nix
@@ -19,7 +20,7 @@
 
   programs.nh = {
     enable = true;
-    flake = "/home/walker874/nixos-config";
+    flake = lib.mkDefault "/home/walker874/nixos-config";
   };
 
   programs.fish.enable = true;
