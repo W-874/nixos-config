@@ -1,6 +1,6 @@
 # 在 X280 配置 YubiKey，跨机器使用 GPG 和 SSH
 
-X280、X230 和 work-vm 共用 [YubiKey 模块](../modules/yubikey.nix)。系统用 `pcscd` 访问读卡器，由 `gpg-agent` 同时处理 GPG 和 SSH，Qt Pinentry 负责询问口令。SSH 服务端、登录和 sudo 策略保持原样。虚拟机还需把 USB 设备连接到来宾系统。
+X280、X230 和 work-vm 共用 [YubiKey 模块](../modules/yubikey.nix)。系统用 `pcscd` 访问读卡器，由 `gpg-agent` 同时处理 GPG 和 SSH，Qt Pinentry 负责询问口令。SSH 服务端默认关闭。需要远程登录时，先在主机配置中启用 `services.openssh.enable` 并配置授权公钥，保留本地控制台，验证新会话可登录后再切换。虚拟机还需把 USB 设备连接到来宾系统。
 
 **只在一台可信机器上写卡一次。** 以后每台机器都只需要更新后的 OpenPGP 公钥和这把 YubiKey。以下用 Fish，假设你已有 GPG 主密钥，希望保留普通 OpenSSH Ed25519 私钥对应的 SSH 公钥。若主密钥在离线机上，在离线机完成第 2 至 5 节，X280 只执行第 1、6 节。
 
