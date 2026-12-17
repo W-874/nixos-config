@@ -6,7 +6,7 @@ X280、X230 和 work-vm 共用 [YubiKey 模块](../modules/yubikey.nix)。系统
 
 ## 1. 在 X280 应用配置
 
-在本机终端操作，保留已有 SSH 会话或备用登录方式。确认工作区干净、当前分支为 `codex/x280-fresh-install`，再拉取和构建。
+在本机终端操作，保留已有 SSH 会话或备用登录方式。确认工作区干净、当前分支为 `master`（整合完成后），再拉取和构建。
 
 ```fish
 cd ~/nixos-config

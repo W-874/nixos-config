@@ -3,7 +3,6 @@
 {
   imports = [ ./hardware-configuration.nix ];
 
-  networking.hostName = "thinkpad-x230";
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
   boot.kernelPackages = pkgs.linuxPackages_latest;
