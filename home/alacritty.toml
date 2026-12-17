@@ -1,6 +1,9 @@
 [general]
 import = ["dank-theme.toml"]
 
+[font.normal]
+family = "JetBrainsMono Nerd Font"
+
 [window]
 decorations = "None"
 padding = { x = 12, y = 12 }

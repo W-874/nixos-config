@@ -21,6 +21,26 @@
         "type": "github"
       }
     },
+    "linuxqq-wayland-fix": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1791053738,
+        "narHash": "sha256-nvz1A2NsLhcQf4dlV0JlEihjf/vm6m0dXu8UY8aosuc=",
+        "owner": "yigexuanmu",
+        "repo": "linuxqq-wayland-fix-nix",
+        "rev": "3fd0d23ff57ec90d3f2ede2fa611dc859ff9fd0e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "yigexuanmu",
+        "repo": "linuxqq-wayland-fix-nix",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1796759870,
@@ -40,6 +60,7 @@
     "root": {
       "inputs": {
         "home-manager": "home-manager",
+        "linuxqq-wayland-fix": "linuxqq-wayland-fix",
         "nixpkgs": "nixpkgs"
       }
     }
