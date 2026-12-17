@@ -2,11 +2,13 @@
 
 {
   imports = [
+    ./store.nix
     ./desktop.nix
     ./dms.nix
     ./compatibility.nix
     ./input-method.nix
     ./clash-verge.nix
+    ./yubikey.nix
   ];
 
   networking.networkmanager.enable = lib.mkDefault true;
@@ -16,6 +18,11 @@
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
   nixpkgs.config.allowUnfree = true;
 
+  programs.nh = {
+    enable = true;
+    flake = lib.mkDefault "/home/walker874/nixos-config";
+  };
+
   programs.fish.enable = true;
   users.users.walker874 = {
     isNormalUser = true;
@@ -23,12 +30,13 @@
     shell = pkgs.fish;
   };
 
-  programs.ssh.startAgent = true;
+  # Opt in on the host and provision authorized keys before remote deployment.
   services.openssh = {
-    enable = lib.mkDefault true;
+    enable = lib.mkDefault false;
     settings = {
       PermitRootLogin = lib.mkDefault "no";
-      PasswordAuthentication = lib.mkDefault true;
+      PasswordAuthentication = lib.mkDefault false;
+      KbdInteractiveAuthentication = lib.mkDefault false;
     };
   };
 

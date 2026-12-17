@@ -14,19 +14,19 @@
   outputs =
     { nixpkgs, home-manager, ... }:
     let
-      mkHost = hostModule: nixpkgs.lib.nixosSystem {
+      hosts = nixpkgs.lib.filterAttrs
+        (name: kind: kind == "directory" && builtins.pathExists (./hosts + "/${name}/configuration.nix"))
+        (builtins.readDir ./hosts);
+      mkHost = name: _: nixpkgs.lib.nixosSystem {
         modules = [
           ./modules/workstation.nix
           home-manager.nixosModules.home-manager
-          hostModule
+          (./hosts + "/${name}/configuration.nix")
+          { networking.hostName = name; }
         ];
       };
     in
     {
-      nixosConfigurations = {
-        work-vm = mkHost ./hosts/work-vm/configuration.nix;
-        x230 = mkHost ./hosts/x230/configuration.nix;
-      };
+      nixosConfigurations = builtins.mapAttrs mkHost hosts;
     };
 }
-
