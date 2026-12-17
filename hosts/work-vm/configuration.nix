@@ -8,7 +8,6 @@
   boot.loader.efi.canTouchEfiVariables = true;
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
-  nix.settings.auto-optimise-store = true;
   zramSwap.enable = true;
 
   virtualisation.vmware.guest.enable = true;

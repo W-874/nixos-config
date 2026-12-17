@@ -9,11 +9,6 @@
   boot.kernelPackages = pkgs.linuxPackages_latest;
   boot.resumeDevice = (builtins.head config.swapDevices).device;
 
-  nix.settings.substituters = [
-    "https://mirrors.ustc.edu.cn/nix-channels/store"
-    "https://cache.nixos.org"
-  ];
-
   users.users.walker874 = {
     uid = 1000;
     extraGroups = [ "video" ];
