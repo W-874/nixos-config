@@ -7,11 +7,10 @@
     "fcitx5/rime/wanxiang.custom.yaml".source = ./rime/wanxiang.custom.yaml;
 
     "fcitx5/rime/wanxiang-lts-zh-hans.gram".source = pkgs.fetchurl {
-      # Pin the release asset ID and contents because upstream replaces the LTS tag.
+      # The upstream LTS asset is replaced in place. Pin a dated snapshot instead.
       name = "wanxiang-lts-zh-hans.gram";
-      url = "https://api.github.com/repos/amzxyz/rime-wanxiang-data/releases/assets/850507589";
-      curlOptsList = [ "-H" "Accept: application/octet-stream" ];
-      hash = "sha256-ne6fkTXkbdlTz9TSM9Vm2DnyRHc4UD1gRyEbIxPvi/Y=";
+      url = "https://github.com/OrdChaos/RIME-LMDG.snapshot/releases/download/20261213225531/wanxiang-lts-zh-hans.gram";
+      hash = "sha256-j68GaYigD90x4NgPIx4LjbjqePNBKzIUxwD9PrtTrw4=";
     };
   };
 }
