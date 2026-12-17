@@ -12,7 +12,5 @@
   hardware.graphics.extraPackages = [ pkgs.intel-media-driver ];
   services.thermald.enable = true;
 
-  environment.systemPackages = [ pkgs.libva-utils ];
-
   system.stateVersion = "26.11";
 }
