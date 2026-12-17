@@ -17,6 +17,11 @@
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
   nixpkgs.config.allowUnfree = true;
 
+  programs.nh = {
+    enable = true;
+    flake = "/home/walker874/nixos-config";
+  };
+
   programs.fish.enable = true;
   users.users.walker874 = {
     isNormalUser = true;

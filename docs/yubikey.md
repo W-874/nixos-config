@@ -11,10 +11,10 @@ X280、X230 和 work-vm 共用 [YubiKey 模块](../modules/yubikey.nix)。系统
 ```fish
 cd ~/nixos-config
 git status -sb
-git pull --ff-only && nixos-rebuild build --flake .#x280
+git pull --ff-only && nixos-rebuild build --flake .#thinkpad-x280
 ```
 
-构建成功后执行 `sudo nixos-rebuild test --flake .#x280`。检查下面两个命令，三个 socket 都应为 `active`。若旧会话尚未加载用户单元，先完全注销再登录并复查。确认 SSH 和桌面正常后执行 `sudo nixos-rebuild switch --flake .#x280`，完全注销并重新登录，让新会话使用正确的代理。
+构建成功后执行 `sudo nixos-rebuild test --flake .#thinkpad-x280`。检查下面两个命令，三个 socket 都应为 `active`。若旧会话尚未加载用户单元，先完全注销再登录并复查。确认 SSH 和桌面正常后执行 `sudo nixos-rebuild switch --flake .#thinkpad-x280`，完全注销并重新登录，让新会话使用正确的代理。
 
 ```fish
 systemctl is-active pcscd.socket
@@ -146,7 +146,7 @@ env GNUPGHOME="$CHECK" gpgconf --kill all
 
 ## 6. 在 X280 和其他机器使用
 
-先在每台机器应用其对应的 Flake 目标（`x280`、`x230`、`work-vm`）。在普通用户的日常会话里，把下方路径换成两个公开文件的实际位置。插卡后先核对第一条命令列出的指纹，再导入公钥。
+先在每台机器应用其对应的 Flake 目标（`thinkpad-x280`、`thinkpad-x230`、`work-vm`）。在普通用户的日常会话里，把下方路径换成两个公开文件的实际位置。插卡后先核对第一条命令列出的指纹，再导入公钥。
 
 ```fish
 gpg --show-keys --with-subkey-fingerprint ~/yubikey-public/public.asc
