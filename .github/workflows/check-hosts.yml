@@ -1,0 +1,32 @@
+name: Check NixOS hosts
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31
+      - name: Check locked flake and evaluate each system
+        shell: bash
+        run: |
+          set -euo pipefail
+          nix flake check --no-build --no-update-lock-file
+          hosts=$(nix eval --no-update-lock-file --json .#nixosConfigurations --apply builtins.attrNames)
+          jq -e 'length > 0' <<< "$hosts" >/dev/null
+          while IFS= read -r host; do
+            echo "Evaluating $host"
+            nix eval --no-update-lock-file --raw ".#nixosConfigurations.$host.config.system.build.toplevel.drvPath"
+            echo
+          done < <(jq -r '.[]' <<< "$hosts")

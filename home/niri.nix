@@ -1,4 +1,4 @@
-{ config, dotfilesDirectory, lib, osConfig, pkgs, ... }:
+{ config, dotfilesDirectory, mutableDotfiles, lib, osConfig, pkgs, ... }:
 
 let
   dmsBinds = pkgs.runCommand "dms-niri-binds.kdl" { } ''
@@ -16,7 +16,10 @@ in
   ];
 
   xdg.configFile."niri/config.kdl".source =
-    config.lib.file.mkOutOfStoreSymlink "${dotfilesDirectory}/home/niri.kdl";
+    if mutableDotfiles then
+      config.lib.file.mkOutOfStoreSymlink "${dotfilesDirectory}/home/niri.kdl"
+    else
+      ./niri.kdl;
 
   home.activation.seedDmsNiriBinds = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
     if [[ ! -s ${lib.escapeShellArg bindsPath} && ! -L ${lib.escapeShellArg bindsPath} ]]; then

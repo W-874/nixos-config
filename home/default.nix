@@ -12,6 +12,8 @@
 
   home.stateVersion = "26.11";
 
+  # Set this Home Manager argument to true for live editing in the checkout.
+  _module.args.mutableDotfiles = lib.mkDefault false;
   _module.args.dotfilesDirectory = lib.mkDefault "${config.home.homeDirectory}/nixos-config";
 
   programs.home-manager.enable = true;
