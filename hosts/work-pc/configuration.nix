@@ -1,4 +1,4 @@
-{ config, lib, pkgs, ... }:
+{ config, ... }:
 let
   btr = label: vol: {
     device = "/dev/disk/by-label/" + label;
@@ -7,7 +7,6 @@ let
   };
   fat = device: { inherit device; fsType = "vfat"; options = [ "umask=0077" ]; };
 in {
-  networking.hostName = "work-pc";
   nixpkgs.hostPlatform = "x86_64-linux";
   system.stateVersion = "26.11";
   boot.initrd.availableKernelModules = [ "ahci" "sd_mod" "xhci_pci" "usb_storage" "uas" "usbhid" ];
@@ -22,15 +21,6 @@ in {
   services.openssh.enable = false;
   zramSwap.enable = true;
   services.fstrim.enable = true;
-  programs.nh.flake = "/home/walker874/nixos-config";
-  environment.systemPackages = with pkgs; [
-    godot blender vulkan-tools mesa-demos git-lfs gcc gnumake cmake
-    ninja pkg-config btrfs-progs
-  ];
-  home-manager.users.walker874 = {
-    xdg.configFile."niri/config.kdl".source = lib.mkForce ../../home/niri.kdl;
-    xdg.configFile."alacritty/alacritty.toml".source = lib.mkForce ../../home/alacritty.toml;
-  };
   boot.loader = {
     efi = { efiSysMountPoint = "/efi"; canTouchEfiVariables = true; };
     systemd-boot = { enable = true; xbootldrMountPoint = "/boot"; configurationLimit = 3; };
