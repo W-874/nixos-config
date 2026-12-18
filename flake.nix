@@ -25,6 +25,7 @@
     {
       nixosConfigurations = {
         work-vm = mkHost ./hosts/work-vm/configuration.nix;
+	work-pc = mkHost ./hosts/work-pc/configuration.nix;
         thinkpad-x230 = mkHost ./hosts/x230/configuration.nix;
         thinkpad-x280 = mkHost ./hosts/x280/configuration.nix;
       };
