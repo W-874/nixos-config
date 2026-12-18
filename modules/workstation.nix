@@ -13,5 +13,6 @@
     ./input-method.nix
     ./clash-verge.nix
     ./yubikey.nix
+    ./cc-switch.nix
   ];
 }
