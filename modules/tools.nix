@@ -7,8 +7,6 @@
     curl
     wget
     git
-    python312
-    uv
     fastfetch
     btop
     ripgrep
