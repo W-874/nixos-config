@@ -3,7 +3,7 @@ let
   btr = label: vol: {
     device = "/dev/disk/by-label/" + label;
     fsType = "btrfs";
-    options = [ ("subvol=" + vol) "compress=zstd:3" "noatime" ];
+    options = [ ("subvol=" + vol) "compress=zstd:3" "noatime" "x-gvfs-hide" ];
   };
   fat = device: { inherit device; fsType = "vfat"; options = [ "umask=0077" ]; };
 in {
