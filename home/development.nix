@@ -6,6 +6,7 @@
     chatgpt
     codex
     omp
+    antigravity-hub
     antigravity-ide
     antigravity-cli
     cc-switch
