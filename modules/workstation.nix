@@ -4,6 +4,7 @@
     ./account.nix
     ./tools.nix
     ./applications.nix
+    ./game-development.nix
     ./fonts.nix
     ./store.nix
     ./desktop.nix
