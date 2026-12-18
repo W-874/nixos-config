@@ -32,9 +32,32 @@ in {
     "/boot" = fat "/dev/disk/by-label/WPCBOOT";
     "/home" = btr "WPCROOT" "@home";
     "/shared" = {
-      device = "/dev/disk/by-uuid/6806A1DCF723C54E";
-      fsType = "ntfs3";
-      options = [ "ro" "noauto" "nofail" "noexec" "nosuid" "nodev" "windows_names" "umask=0077" ];
-    };
+    	device = "/dev/disk/by-uuid/6806A1DCF723C54E";
+  	fsType = "ntfs3";
+  	options = [
+    		"rw"
+    		"nofail"
+    		"noatime"
+    		"nosuid"
+    		"nodev"
+    		"windows_names"
+    		"uid=1000"
+    		"gid=100"
+    		"umask=0022"
+    		"x-gvfs-show"
+    		"x-gvfs-name=Windows-Projects"
+  	];
+     };
+    
+    # HDD - Btrfs
+    "/home/walker874/Projects" = btr "WPCDATA" "@projects";
+    "/home/walker874/Assets" = btr "WPCDATA" "@assets";
+    "/home/walker874/Models" = btr "WPCDATA" "@models";
+    "/home/walker874/Downloads" = btr "WPCDATA" "@downloads";
+    "/home/walker874/Documents" = btr "WPCDATA" "@documents";
+    "/home/walker874/Pictures" = btr "WPCDATA" "@pictures";
+    "/home/walker874/Videos" = btr "WPCDATA" "@videos";
+    "/home/walker874/VMs" = btr "WPCDATA" "@vms";
+    "/.snapshots" = btr "WPCDATA" "@snapshots";
   };
 }
