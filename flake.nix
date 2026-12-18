@@ -5,6 +5,8 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 
+    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
+
     linuxqq-wayland-fix = {
       url = "github:yigexuanmu/linuxqq-wayland-fix-nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -17,7 +19,7 @@
   };
 
   outputs =
-    { nixpkgs, home-manager, linuxqq-wayland-fix, ... }:
+    { nixpkgs, nixpkgs-unstable, home-manager, linuxqq-wayland-fix, ... }:
     let
       hosts = nixpkgs.lib.filterAttrs
         (name: kind: kind == "directory" && builtins.pathExists (./hosts + "/${name}/configuration.nix"))
@@ -28,7 +30,13 @@
           ./modules/workstation.nix
           home-manager.nixosModules.home-manager
           (./hosts + "/${name}/configuration.nix")
-          { networking.hostName = name; }
+          ({ pkgs, ... }: {
+            networking.hostName = name;
+            home-manager.extraSpecialArgs.pkgsUnstable = import nixpkgs-unstable {
+              system = pkgs.stdenv.hostPlatform.system;
+              config.allowUnfree = true;
+            };
+          })
         ];
       };
     in

@@ -1,14 +1,14 @@
-{ pkgs, ... }:
+{ pkgs, pkgsUnstable, ... }:
 
 {
   home.packages = with pkgs; [
     # AI development
     chatgpt
-    codex
+    pkgsUnstable.codex
     omp
-    antigravity-hub
-    antigravity-ide
-    antigravity-cli
+    pkgsUnstable.antigravity-hub
+    pkgsUnstable.antigravity-ide
+    pkgsUnstable.antigravity-cli
     cc-switch
 
     # Runtime
