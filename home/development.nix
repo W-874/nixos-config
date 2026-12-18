@@ -1,16 +1,42 @@
-{ pkgs, ... }:
+{ pkgs, pkgsUnstable, ... }:
 
+let
+  system = pkgs.stdenv.hostPlatform.system;
+  hashes = {
+    x86_64-linux = "sha256-YnHLUmD5PA0cjop4u/YlI0fPc/WeInNMjhkF5IJlWGQ=";
+    aarch64-linux = "sha256-evQs0uE0jBJ9eq3Uec5J9V04CivSi0H1EMH6priDan0=";
+  };
+  craft-anything =
+    let
+      pname = "craft-anything";
+      version = "0.7.0";
+      arch = pkgs.lib.removeSuffix "-linux" system;
+      src = pkgs.fetchurl {
+        url = "https://github.com/storytold/${pname}/releases/download/v${version}/${pname}-${version}-linux-${arch}.AppImage";
+        hash = hashes.${system};
+      };
+      contents = pkgs.appimageTools.extractType2 { inherit pname version src; };
+    in
+    pkgs.appimageTools.wrapType2 {
+      inherit pname version src;
+      extraInstallCommands = ''
+        install -Dm644 ${contents}/ai.storyteller.craft-anything.desktop \
+          "$out/share/applications/ai.storyteller.craft-anything.desktop"
+        cp -r ${contents}/usr/share/icons "$out/share/"
+      '';
+    };
+in
 {
   home.packages = with pkgs; [
     # AI development
     chatgpt
-    codex
+    pkgsUnstable.codex
     omp
-    antigravity-hub
-    antigravity-ide
-    antigravity-cli
+    pkgsUnstable.antigravity-hub
+    pkgsUnstable.antigravity-ide
+    pkgsUnstable.antigravity-cli
     cc-switch
-
+  ] ++ lib.optional (builtins.hasAttr system hashes) craft-anything ++ [
     # Runtime
     nodejs
     bun
