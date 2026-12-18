@@ -9,6 +9,7 @@
   services.displayManager.dux-greeter = {
     enable = true;
     compositor.name = "niri";
+    configHome = "/home/walker874";
   };
 
   services.upower.enable = true;
