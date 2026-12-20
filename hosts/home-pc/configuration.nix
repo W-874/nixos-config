@@ -15,10 +15,10 @@
     device = "/dev/disk/by-uuid/5992-8D93";
     fsType = "vfat";
     noCheck = true; # Leave ESP maintenance to Fedora.
-    options = [ "ro" "umask=0077" "nosuid" "nodev" "noexec" ];
+    options = [ "rw" "umask=0077" "nosuid" "nodev" "noexec" ];
   };
 
-  boot.kernelPackages = pkgs.linuxPackages;
+  boot.kernelPackages = pkgs.linuxPackages_latest;
   services.xserver.videoDrivers = [ "nvidia" ];
   hardware.nvidia = {
     open = true;
