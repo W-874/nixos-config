@@ -1,12 +1,18 @@
-
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 {
   imports = [
     ./alacritty.nix
     ./fuzzel.nix
     ./niri.nix
+    ./applications.nix
     ./development.nix
+    ./multimedia.nix
     ./rime.nix
   ];
 
@@ -54,13 +60,5 @@
     enableFishIntegration = true;
   };
 
-  programs.google-chrome = {
-    enable = true;
-    commandLineArgs = [
-      "--ozone-platform=wayland"
-    ];
-  };
-
   xdg.enable = true;
 }
-

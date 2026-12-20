@@ -27,39 +27,45 @@ let
     };
 in
 {
-  home.packages = with pkgs; [
-    # AI development
-    chatgpt
-    pkgsUnstable.codex
-    omp
-    pkgsUnstable.antigravity-hub
-    pkgsUnstable.antigravity-ide
-    pkgsUnstable.antigravity-cli
-    cc-switch
-  ] ++ lib.optional (builtins.hasAttr system hashes) craft-anything ++ [
-    # Runtime
-    nodejs
-    bun
-    uv
-    python3
+  home.packages =
+    with pkgs;
+    [
+      # AI development
+      chatgpt
+      pkgsUnstable.codex
+      omp
+      pkgsUnstable.antigravity-hub
+      pkgsUnstable.antigravity-ide
+      pkgsUnstable.antigravity-cli
+      cc-switch
+    ]
+    ++ lib.optional (builtins.hasAttr system hashes) craft-anything
+    ++ [
+      # Runtime
+      nodejs
+      bun
+      uv
+      python3
 
-    # Development utilities
-    gh
-    lazygit
-    delta
-    eza
-    tree
-    jq
-    nixd
-    nixfmt
-    zellij
-
-    # Working
-    feishu
-  ];
+      # Development utilities
+      gh
+      lazygit
+      delta
+      eza
+      tree
+      jq
+      nixd
+      nixfmt
+      vscode
+      gdb
+      clang-tools
+      patchelf
+      yq-go
+    ];
 
   programs.direnv = {
     enable = true;
+    enableFishIntegration = true;
     nix-direnv.enable = true;
   };
 }

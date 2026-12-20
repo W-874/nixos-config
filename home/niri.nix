@@ -1,4 +1,12 @@
-{ config, dotfilesDirectory, mutableDotfiles, lib, osConfig, pkgs, ... }:
+{
+  config,
+  dotfilesDirectory,
+  mutableDotfiles,
+  lib,
+  osConfig,
+  pkgs,
+  ...
+}:
 
 let
   dmsBinds = pkgs.runCommand "dms-niri-binds.kdl" { } ''
@@ -10,8 +18,6 @@ in
 {
   home.packages = with pkgs; [
     swaybg
-    nautilus
-    firefox
     adwaita-icon-theme
   ];
 
@@ -27,4 +33,3 @@ in
     fi
   '';
 }
-
