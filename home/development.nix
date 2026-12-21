@@ -1,4 +1,4 @@
-{ pkgs, pkgsUnstable, ... }:
+{ pkgs, pkgsMaster, ... }:
 
 let
   system = pkgs.stdenv.hostPlatform.system;
@@ -28,13 +28,15 @@ let
 in
 {
   home.packages = with pkgs; [
-    # AI development
-    chatgpt
-    pkgsUnstable.codex
-    omp
-    pkgsUnstable.antigravity-hub
-    pkgsUnstable.antigravity-ide
-    pkgsUnstable.antigravity-cli
+    # Keep the desktop client, its runtime and the agents on one nixpkgs revision.
+    pkgsMaster.chatgpt
+    pkgsMaster.codex
+    pkgsMaster.omp
+    pkgsMaster.antigravity-hub
+    pkgsMaster.antigravity-ide
+    pkgsMaster.antigravity-cli
+
+    # Locally packaged tools
     cc-switch
   ] ++ lib.optional (builtins.hasAttr system hashes) craft-anything ++ [
     # Runtime
