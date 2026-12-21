@@ -1,4 +1,4 @@
-{ config, ... }:
+{ config, pkgs, ... }:
 let
   btr = label: vol: {
     device = "/dev/disk/by-label/" + label;
@@ -25,12 +25,33 @@ in {
     efi = { efiSysMountPoint = "/efi"; canTouchEfiVariables = true; };
     systemd-boot = { enable = true; xbootldrMountPoint = "/boot"; configurationLimit = 3; };
   };
+  environment.systemPackages = [ pkgs.cifs-utils ];
   fileSystems = {
     "/" = btr "WPCROOT" "@";
     "/nix" = (btr "WPCROOT" "@nix") // { neededForBoot = true; };
     "/efi" = fat "/dev/disk/by-partuuid/7db78d27-f9d7-11f1-8e58-3c7c3f2d78c6";
     "/boot" = fat "/dev/disk/by-label/WPCBOOT";
     "/home" = btr "WPCROOT" "@home";
+    "/mnt/team" = {
+      device = "//192.168.16.41/Team Shared Nas";
+      fsType = "cifs";
+      options = [
+        "credentials=/etc/team-nas.credentials"
+        "uid=1000"
+        "gid=100"
+        "file_mode=0600"
+        "dir_mode=0700"
+        "nosuid"
+        "nodev"
+        "_netdev"
+        "nofail"
+        "x-systemd.automount"
+        "x-systemd.idle-timeout=600"
+        "x-systemd.mount-timeout=15s"
+        "x-gvfs-show"
+        "x-gvfs-name=TeamNAS"
+      ];
+    };
     "/shared" = {
     	device = "/dev/disk/by-uuid/6806A1DCF723C54E";
   	fsType = "ntfs3";
