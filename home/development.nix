@@ -15,7 +15,7 @@ let
         url = "https://github.com/storytold/${pname}/releases/download/v${version}/${pname}-${version}-linux-${arch}.AppImage";
         hash = hashes.${system};
       };
-      contents = pkgs.appimageTools.extractType2 { inherit pname version src; };
+      contents = pkgs.appimageTools.extract { inherit pname version src; };
     in
     pkgs.appimageTools.wrapType2 {
       inherit pname version src;

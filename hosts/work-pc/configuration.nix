@@ -46,6 +46,8 @@ in {
     		"umask=0022"
     		"x-gvfs-show"
     		"x-gvfs-name=Windows-Projects"
+		"x-systemd.automount"
+		"x-systemd.idle-timeout=300"
   	];
      };
     
