@@ -55,6 +55,13 @@ in
     nixd
     nixfmt
     zellij
+    ghidra
+
+    (pkgs.runCommand "ghidra-headless-compat" { } ''
+      mkdir -p $out/bin
+      ln -s ${pkgs.ghidra}/lib/ghidra/support/analyzeHeadless \
+        $out/bin/analyzeHeadless
+    '')
 
     # Working
     feishu
