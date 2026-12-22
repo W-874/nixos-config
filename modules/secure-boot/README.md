@@ -9,7 +9,7 @@
 ## 前提
 
 当前实现面向 x86_64、独立 FAT XBOOTLDR、UUID 根设备、root=fstab、单一 initrd 及默认 system profile。
-不处理特化配置、附加 initrd 或 initrd secrets。ESP 由主机单独声明。home-pc 将它只读挂到 /efi。
+不处理特化配置、附加 initrd 或 initrd secrets。ESP 由主机单独声明。home-pc 以 rw、umask=0077 将它挂到 /efi。
 Fedora 的 /boot/efi 会遮蔽同名的 /boot/EFI，禁止从该路径写 UKI。维护时用非递归 bind 暴露
 真正的 /boot，并检查 EFI/Linux 与 XBOOTLDR 的设备号。EFI 变量必须可读。
 
@@ -46,8 +46,8 @@ sudo bootctl --esp-path=/efi --boot-path=/boot list
 ```
 
 开机按住空格调出 systemd-boot，手选目标代。回退可先选旧 UKI 启动，再运行
-`sudo nixos-rebuild boot --rollback`。回退后仍按代号手选，脚本不改变 Fedora 默认项，
-也不把较旧代改名为最新代。若外部引导器修改了默认匹配规则，应重新检查菜单顺序。
+`sudo nixos-rebuild boot --rollback`。回退后仍按代号手选，脚本不改外部默认项，
+也不把较旧代改名为最新代。home-pc 当前 EFI 默认模式为 nixos-home-pc-*.efi，倒计时 3 秒。回滚 profile 不会改变通配符的排序，下一次启动仍需核对选中代。
 在保留 Fedora 期间由 Fedora 维护 systemd-boot 和密钥生命周期。更换证书前先验证新信任链、
 保留可用旧入口，再安排迁移，不能直接用新密钥冒充旧代。
 
