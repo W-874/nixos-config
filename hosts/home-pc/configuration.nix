@@ -19,6 +19,7 @@
   };
 
   boot.kernelPackages = pkgs.linuxPackages_latest;
+  hardware.bluetooth.enable = true;
   services.xserver.videoDrivers = [ "nvidia" ];
   hardware.nvidia = {
     open = true;
