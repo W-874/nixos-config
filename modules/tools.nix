@@ -1,9 +1,20 @@
 { pkgs, ... }:
 
 {
+  programs.nano.enable = false;
+  programs.neovim = {
+    enable = true;
+    defaultEditor = true;
+    viAlias = true;
+    vimAlias = true;
+  };
+  environment.variables.VISUAL = "nvim";
+
   environment.systemPackages = with pkgs; [
-    vim
-    neovim
+    xxd
+    lm_sensors
+    v4l-utils
+    (pkgs.nvtop or pkgs.nvtopPackages.full)
     curl
     wget
     git
@@ -36,5 +47,8 @@
     libmtp
   ];
 
-  boot.supportedFilesystems = [ "ntfs" "exfat" ];
+  boot.supportedFilesystems = [
+    "ntfs"
+    "exfat"
+  ];
 }

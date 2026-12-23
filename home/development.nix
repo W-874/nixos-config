@@ -27,48 +27,45 @@ let
     };
 in
 {
-  home.packages = with pkgs; [
-    # Keep the desktop client, its runtime and the agents on one nixpkgs revision.
-    pkgsMaster.chatgpt
-    pkgsMaster.codex
-    pkgsMaster.omp
-    pkgsMaster.antigravity-hub
-    pkgsMaster.antigravity-ide
-    pkgsMaster.antigravity-cli
+  home.packages =
+    with pkgs;
+    [
+      # AI development
+      pkgsMaster.chatgpt
+      pkgsMaster.codex
+      pkgsMaster.omp
+      pkgsMaster.antigravity-hub
+      pkgsMaster.antigravity-ide
+      pkgsMaster.antigravity-cli
+      cc-switch
+    ]
+    ++ lib.optional (builtins.hasAttr system hashes) craft-anything
+    ++ [
+      # Runtime
+      nodejs
+      bun
+      uv
+      python3
 
-    # Locally packaged tools
-    cc-switch
-  ] ++ lib.optional (builtins.hasAttr system hashes) craft-anything ++ [
-    # Runtime
-    nodejs
-    bun
-    uv
-    python3
-
-    # Development utilities
-    gh
-    lazygit
-    delta
-    eza
-    tree
-    jq
-    nixd
-    nixfmt
-    zellij
-    ghidra
-
-    (pkgs.runCommand "ghidra-headless-compat" { } ''
-      mkdir -p $out/bin
-      ln -s ${pkgs.ghidra}/lib/ghidra/support/analyzeHeadless \
-        $out/bin/analyzeHeadless
-    '')
-
-    # Working
-    feishu
-  ];
+      # Development utilities
+      gh
+      lazygit
+      delta
+      eza
+      tree
+      jq
+      nixd
+      nixfmt
+      vscode
+      gdb
+      clang-tools
+      patchelf
+      yq-go
+    ];
 
   programs.direnv = {
     enable = true;
+    enableFishIntegration = true;
     nix-direnv.enable = true;
   };
 }
