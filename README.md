@@ -34,7 +34,7 @@ git fsck --full
 ## 配置地图
 
 - hosts/*/configuration.nix 由目录名自动发现。除 work-pc 外，各自主机导入独立 hardware-configuration.nix。
-- modules/workstation.nix 汇集共享模块。core、account、store 管理网络、语言、用户、nh、镜像和回收。account 导入 home/default.nix，使用全局包集与用户 profile，冲突备份后缀为 backup。
+- modules/workstation.nix 汇集共享模块。core、account、store 管理网络、语言、用户、nh、存储优化和回收。account 导入 home/default.nix，使用全局包集与用户 profile，冲突备份后缀为 backup。
 - desktop、dms、input-method、fonts 管理 niri、登录器、音视频、认证、Fcitx5 和字体。[桌面功能基线](docs/desktop-baseline.md)列出哪些行为由 DMS 和本地状态提供。
 - tools、applications、game-development、compatibility 提供工具、QQ、1Password、Godot、Podman、Flatpak 和兼容层。Sparkle 使用受限的 Mihomo 包装器。cc-switch 是覆盖包定义的 overlay。pkgs/helium.nix 封装上游浏览器。kvm.nix 按主机选择导入。
 - home 管理 fish、Alacritty、Fuzzel、niri、Rime、开发工具、应用和媒体软件。静态 KDL、TOML、YAML 在相邻目录。mutableDotfiles 默认关闭，打开后 niri 和 Alacritty 主文件改为仓库外链。
