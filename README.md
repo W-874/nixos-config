@@ -36,7 +36,7 @@ git fsck --full
 - hosts/*/configuration.nix 由目录名自动发现。除 work-pc 外，各自主机导入独立 hardware-configuration.nix。
 - modules/workstation.nix 汇集共享模块。core、account、store 管理网络、语言、用户、nh、镜像和回收。account 导入 home/default.nix，使用全局包集与用户 profile，冲突备份后缀为 backup。
 - desktop、dms、input-method、fonts 管理 niri、登录器、音视频、认证、Fcitx5 和字体。[桌面功能基线](docs/desktop-baseline.md)列出哪些行为由 DMS 和本地状态提供。
-- tools、applications、game-development、compatibility 提供工具、QQ、1Password、Godot、Podman、Flatpak 和兼容层。clash-verge 启用 TUN 与服务模式，服务组为 users。cc-switch 是覆盖包定义的 overlay。pkgs/helium.nix 封装上游浏览器。kvm.nix 按主机选择导入。
+- tools、applications、game-development、compatibility 提供工具、QQ、1Password、Godot、Podman、Flatpak 和兼容层。Sparkle 使用受限的 Mihomo 包装器。cc-switch 是覆盖包定义的 overlay。pkgs/helium.nix 封装上游浏览器。kvm.nix 按主机选择导入。
 - home 管理 fish、Alacritty、Fuzzel、niri、Rime、开发工具、应用和媒体软件。静态 KDL、TOML、YAML 在相邻目录。mutableDotfiles 默认关闭，打开后 niri 和 Alacritty 主文件改为仓库外链。
 - modules/secure-boot 是 home-pc 专用引导钩子和验证脚本。[引导维护](modules/secure-boot/README.md)、[YubiKey](docs/yubikey.md)、[开发环境](docs/development.md)分别说明恢复边界。templates 下每个目录都是独立项目模板。
 - .github/workflows/check-hosts.yml 在 PR、master 推送或手动触发时检查锁定的 Flake 并求值各主机。不替代实际构建。
@@ -74,3 +74,9 @@ systemctl is-active home-manager-walker874.service
 平时保留锁文件。明确安排升级时，用 nix flake update 输入名 只更新选定输入及其必要依赖，检查锁差异、五机求值和目标构建。不要连带修改 stateVersion。fish 的 nru 缩写会请求更新，日常复现不要使用它。
 
 实际部署是单独的管理员操作。完成备份和引导前置检查后在仓库运行 `sudo nixos-rebuild switch --flake .#home-pc`。回退前用 `sudo nixos-rebuild list-generations` 确认上一代，必要时从启动菜单手选旧 UKI，再用 `sudo nixos-rebuild switch --rollback`。源码可通过 git revert 单独回退。用户数据和应用数据库不随系统代际自动回滚。既有每周 30 天 GC 策略与 UKI 独立保留机制详见对应模块。
+
+## Sparkle 与 TUN
+
+五台主机共用 [Sparkle 模块](modules/sparkle.nix)。首次切换后注销并重新登录，运行 `id -nG` 确认有 `sparkle-tun` 组。退出旧 Verge 及其代理后，从应用菜单启动 Sparkle，手动导入可信订阅并选择节点。新建配置默认开启 TUN 和自动路由。已有 Sparkle 配置保留原值，必要时在界面开启 TUN。没有启用额外的常驻代理或自动迁移订阅。
+
+使用默认 Mihomo 内核和直接运行模式，无需安装服务或手动提权。仅组内用户能执行 `/run/wrappers/bin/sparkle-mihomo`。启动后用 `ip link show mihomo` 和 `ip rule` 检查接口与路由。如网络异常，先在 Sparkle 关闭 TUN，检查订阅、DNS 与其他 VPN。更新 Sparkle 时请验证补丁能应用并重新测试。旧 Verge 个人配置未删除。
