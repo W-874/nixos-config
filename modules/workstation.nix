@@ -11,7 +11,7 @@
     ./dms.nix
     ./compatibility.nix
     ./input-method.nix
-    ./clash-verge.nix
+    ./sparkle.nix
     ./yubikey.nix
     ./cc-switch.nix
   ];

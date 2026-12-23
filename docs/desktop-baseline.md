@@ -21,7 +21,7 @@
 |合成器与兼容，运行|modules/desktop.nix 启用 niri、Xwayland、D-Bus、RTKit。niri.service、xwayland-satellite 和 Xwayland 进程可见。home/niri.kdl 设置 XDG_CURRENT_DESKTOP=niri|独立。保留原生 Wayland 与 X11 应用、焦点激活和 XDG autostart|
 |Portal 与文件，运行|xdg-desktop-portal、GNOME、GTK、document 与 permission store 用户服务。/etc/xdg/xdg-desktop-portal/niri-portals.conf 默认 gnome 和 gtk，Access、Notification 选 GTK，Secret 选 gnome-keyring。GVfs 在运行，desktop.nix 提供 Thunar、Tumbler、udisks2|基本独立。Portal 的通知后端与桌面通知总线是两层。复验文件对话框、密钥环、外接盘、屏幕共享和 PipeWire 流|
 |认证与密钥环，运行及异常|desktop.nix 启用 Polkit、GNOME Keyring、polkit_gnome。XDG 自启 GNOME 认证代理，进程存在。DMS 的 Services/PolkitService.qml 也尝试注册，日志中出现注册失败。org.freedesktop.secrets 属于 GNOME Keyring|部分。不能断言 DMS 正在处理提权。保留单个有效代理并实际测试。modules/yubikey.nix 的 GPG SSH 代理、pcscd、Pinentry Qt 独立，gcr SSH 代理关闭|
-|网络，运行|modules/core.nix 的 NetworkManager、account.nix 的 networkmanager 组。DMS 日志显示使用 NM 后端并有注册记录，Services/DMSNetworkService.qml。Clash Verge 服务与 TUN 来自 modules/clash-verge.nix|控制中心依赖 DMS。验证联网、断开、Wi-Fi 密码请求、VPN 和托盘，不能仅显示网络图标。未测试重新认证|
+|网络，运行|modules/core.nix 的 NetworkManager、account.nix 的 networkmanager 组。DMS 日志显示使用 NM 后端并有注册记录，Services/DMSNetworkService.qml。原基线为 Clash Verge。当前 modules/sparkle.nix 使用 Sparkle 和带网络权限的 Mihomo，新配置默认开启 TUN，待实机验证|控制中心依赖 DMS。验证联网、断开、Wi-Fi 密码请求、VPN 和托盘，不能仅显示网络图标。未测试重新认证|
 |蓝牙，待验|配置了 bluetooth 控件，本机 bluetooth.service inactive，DMS 日志报告 BlueZ manager 不可用|界面依赖。提供不可用状态，另在有 BlueZ 的设备验收配对、信任、音频切换及认证|
 
 ## 面板、搜索和窗口
