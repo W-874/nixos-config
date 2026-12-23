@@ -12,11 +12,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    home-manager-unstable = {
-      url = "github:nix-community/home-manager/master";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
-    };
-
     home-manager = {
       url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -29,7 +24,6 @@
       nixpkgs-master,
       nixpkgs-unstable,
       home-manager,
-      home-manager-unstable,
       linuxqq-wayland-fix,
       ...
     }:
@@ -43,38 +37,24 @@
         nixpkgs.lib.filterAttrs (_: kind: kind == "directory") (builtins.readDir ./templates)
       );
       template = name: ./templates + "/${name}";
+      versions = import ./overlays/versions.nix { inherit nixpkgs-master nixpkgs-unstable; };
       tools = import nixpkgs {
+        overlays = [ versions ];
         inherit system;
         config.allowUnfree = true;
       };
       mkHost =
         name: _:
-        let
-          unstable = name == "home-pc";
-          systemPkgs = if unstable then nixpkgs-unstable else nixpkgs;
-          hm = if unstable then home-manager-unstable else home-manager;
-        in
-        systemPkgs.lib.nixosSystem {
+        nixpkgs.lib.nixosSystem {
           modules = [
             linuxqq-wayland-fix.nixosModules.default
             ./modules/workstation.nix
-            hm.nixosModules.home-manager
+            home-manager.nixosModules.home-manager
             (./hosts + "/${name}/configuration.nix")
-            ({ pkgs, ... }: {
+            {
               networking.hostName = name;
-              home-manager.extraSpecialArgs.pkgsMaster = import nixpkgs-master {
-                system = pkgs.stdenv.hostPlatform.system;
-                config.allowUnfree = true;
-              };
-              home-manager.extraSpecialArgs.pkgsUnstable =
-                if unstable then
-                  pkgs
-                else
-                  import nixpkgs-unstable {
-                    system = pkgs.stdenv.hostPlatform.system;
-                    config.allowUnfree = true;
-                  };
-            })
+              nixpkgs.overlays = [ versions ];
+            }
           ];
         };
     in
