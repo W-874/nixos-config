@@ -1,4 +1,4 @@
-{ pkgs, pkgsMaster, ... }:
+{ pkgs, ... }:
 
 let
   system = pkgs.stdenv.hostPlatform.system;
@@ -31,12 +31,12 @@ in
     with pkgs;
     [
       # AI development
-      pkgsMaster.chatgpt
-      pkgsMaster.codex
-      pkgsMaster.omp
-      pkgsMaster.antigravity-hub
-      pkgsMaster.antigravity-ide
-      pkgsMaster.antigravity-cli
+      chatgpt
+      codex
+      omp
+      antigravity-hub
+      antigravity-ide
+      antigravity-cli
       cc-switch
     ]
     ++ lib.optional (builtins.hasAttr system hashes) craft-anything
@@ -61,6 +61,12 @@ in
       clang-tools
       patchelf
       yq-go
+      ghidra
+      (pkgs.runCommand "ghidra-headless-compat" { } ''
+        mkdir -p $out/bin
+        ln -s ${pkgs.ghidra}/lib/ghidra/support/analyzeHeadless \
+          $out/bin/analyzeHeadless
+      '')
     ];
 
   programs.direnv = {

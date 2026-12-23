@@ -4,12 +4,16 @@
 
 | 主机 | nixpkgs / Home Manager | 主机差异 |
 |---|---|---|
-| home-pc | unstable / master | 最新内核、NVIDIA 开放模块、外部 systemd-boot 与签名 UKI |
+| home-pc | 26.11 / release-26.11 | 最新内核、NVIDIA 开放模块、外部 systemd-boot 与签名 UKI |
 | work-pc | 26.11 / release-26.11 | configuration.nix 内联存储与硬件声明，多个数据挂载 |
 | work-vm | 26.11 / release-26.11 | VMware 客户端与 Downloads 共享 |
 | thinkpad-x230、thinkpad-x280 | 26.11 / release-26.11 | 各自的硬件、内核和电源配置 |
 
-根 flake.lock 固定源码。home/development.nix 通过独立锁定的 pkgsMaster 统一提供 ChatGPT、Codex、OMP 和 Antigravity。根目录的项目 shell 和按需包默认跟随 stable。各模板另有自己的锁文件。
+所有主机共用锁定的 NixOS 26.11 和 Home Manager release-26.11。Home Manager 复用系统包集。硬件选项仍由各主机声明，home-pc 的 linuxPackages_latest 和配套 NVIDIA 驱动也来自 stable，切换前请先构建检查。
+
+[版本例外](overlays/versions.nix) 统一管理显式选源。ChatGPT、Codex、OMP 和三个 Antigravity 包跟随锁定的 nixpkgs-master。nixpkgs-unstable 暂无例外。新增普通软件直接使用 pkgs，需要例外时只将包名加入一个列表。独立打包的软件仍按各自的版本和哈希构建。根目录按需包使用相同的版本策略，各项目模板保留独立锁文件。
+
+在一台机器上按需执行 `nix flake update nixpkgs home-manager`、`nix flake update nixpkgs-master` 或 `nix flake update nixpkgs-unstable`，检查并提交 flake.lock。其他机器检出同一提交后重建，无需分别更新锁文件。
 
 ## 从 Git 恢复
 
@@ -65,7 +69,7 @@ systemctl is-active home-manager-walker874.service
 
 ## 新增主机、更新与回滚
 
-新建 hosts/主机名/configuration.nix，导入在该设备采集并审核的硬件声明，设置引导、存储与初始 stateVersion。共享模块和主机名由根 Flake 注入。新主机默认 stable，仅有 home-pc 选择 unstable。将新增文件加入 Git 后求值，先构建再考虑部署。不要复制其他机器的分区标识或 UKI 密钥。
+新建 hosts/主机名/configuration.nix，导入在该设备采集并审核的硬件声明，设置引导、存储与初始 stateVersion。共享模块和主机名由根 Flake 注入。新主机继承统一的 stable 基线。将新增文件加入 Git 后求值，先构建再考虑部署。不要复制其他机器的分区标识或 UKI 密钥。
 
 平时保留锁文件。明确安排升级时，用 nix flake update 输入名 只更新选定输入及其必要依赖，检查锁差异、五机求值和目标构建。不要连带修改 stateVersion。fish 的 nru 缩写会请求更新，日常复现不要使用它。
 
