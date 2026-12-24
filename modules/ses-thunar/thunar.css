@@ -1,0 +1,102 @@
+@define-color ses_bg #000000;
+@define-color ses_fg #e5e5e5;
+@define-color ses_secondary #a2a2a2;
+@define-color ses_accent #7dcfff;
+@define-color ses_hover #161616;
+@define-color ses_track #323232;
+@define-color ses_disabled #555555;
+@define-color theme_selected_bg_color @ses_accent;
+@define-color theme_selected_fg_color @ses_bg;
+@define-color theme_unfocused_selected_bg_color #49788f;
+@define-color theme_unfocused_selected_fg_color #ffffff;
+
+.thunar, .thunar.background, .thunar .view, .thunar scrolledwindow,
+.thunar viewport, .thunar .sidebar, .thunar .sidebar treeview {
+    background-color: @ses_bg;
+    color: @ses_fg;
+    border: none;
+    box-shadow: none;
+    border-radius: 0;
+}
+.thunar menubar, .thunar toolbar {
+    background-image: none;
+    background-color: @ses_bg;
+    border: none;
+    box-shadow: none;
+    padding: 4px;
+}
+.thunar toolbar { padding: 2px 4px; }
+.thunar toolbar button, .thunar menubar > menuitem {
+    background-image: none;
+    background-color: transparent;
+    color: @ses_fg;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+}
+.thunar toolbar button { min-width: 24px; min-height: 24px; padding: 3px; }
+.thunar toolbar image { color: #c8c8c8; }
+.thunar toolbar button:hover, .thunar menubar > menuitem:hover {
+    background-color: @ses_hover;
+    color: @ses_accent;
+}
+.thunar toolbar button:hover image { color: @ses_accent; }
+.thunar toolbar button:disabled, .thunar toolbar button:disabled image { color: @ses_disabled; }
+.thunar entry {
+    background-image: none;
+    background-color: @ses_hover;
+    color: @ses_fg;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 6px 10px;
+}
+.thunar toolbar entry { min-height: 26px; padding: 3px 8px; }
+.thunar entry:focus { box-shadow: inset 0 -2px @ses_accent; }
+.thunar .sidebar treeview {
+    -GtkTreeView-vertical-separator: 8;
+    -GtkTreeView-horizontal-separator: 4;
+}
+.thunar .view:hover { background-color: @ses_hover; }
+.thunar entry selection, .thunar .view:selected, .thunar .view:selected:focus,
+.thunar .sidebar .view:selected, .thunar .standard-view .view:selected,
+.thunar .standard-view .view:selected:focus {
+    background-color: @ses_accent;
+    color: @ses_bg;
+    border-radius: 0;
+    box-shadow: none;
+}
+.thunar .standard-view .view:selected:backdrop {
+    background-color: @theme_unfocused_selected_bg_color;
+    color: @ses_fg;
+}
+.thunar paned > separator, .thunar toolbar separator {
+    background-image: none;
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+}
+.thunar statusbar {
+    background-color: @ses_bg;
+    color: @ses_secondary;
+    border: none;
+    box-shadow: none;
+    padding: 4px 8px;
+}
+.thunar scrollbar, .thunar scrollbar trough { background-color: transparent; border: none; }
+.thunar scrollbar slider {
+    background-color: @ses_track;
+    border-radius: 0;
+    border: none;
+    min-width: 5px;
+    min-height: 5px;
+}
+.thunar scrollbar slider:hover { background-color: @ses_accent; }
+/* Keep the drag rectangle translucent, even over selected items. */
+.thunar .rubberband, .thunar rubberband, .thunar .view.rubberband,
+.thunar .view rubberband, .thunar .standard-view .view.rubberband {
+    background-color: alpha(@ses_accent, 0.2);
+    border: 1px solid @ses_accent;
+    border-radius: 0;
+    box-shadow: none;
+}

@@ -46,6 +46,7 @@
   programs.hyprlock.enable = true;
   programs.xwayland.enable = true;
   programs.thunar = {
+    package = import ./ses-thunar { inherit pkgs; };
     enable = true;
     plugins = with pkgs; [
       thunar-archive-plugin

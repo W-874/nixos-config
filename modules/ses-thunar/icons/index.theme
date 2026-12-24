@@ -1,0 +1,11 @@
+[Icon Theme]
+Name=SES-Codicons
+Inherits=Adwaita,hicolor
+Directories=scalable
+
+[scalable]
+Size=16
+Type=Scalable
+MinSize=8
+MaxSize=256
+Context=Actions
