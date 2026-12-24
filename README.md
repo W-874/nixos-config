@@ -11,7 +11,7 @@
 
 所有主机共用锁定的 NixOS 26.11 和 Home Manager release-26.11。Home Manager 复用系统包集。硬件选项仍由各主机声明，home-pc 的 linuxPackages_latest 和配套 NVIDIA 驱动也来自 stable，切换前请先构建检查。
 
-[版本例外](overlays/versions.nix) 统一管理显式选源。ChatGPT、Codex、OMP 和三个 Antigravity 包跟随锁定的 nixpkgs-master。nixpkgs-unstable 暂无例外。新增普通软件直接使用 pkgs，需要例外时只将包名加入一个列表。独立打包的软件仍按各自的版本和哈希构建。根目录按需包使用相同的版本策略，各项目模板保留独立锁文件。
+[版本例外](overlays/versions.nix) 统一管理显式选源。ChatGPT、Codex 和三个 Antigravity 包跟随锁定的 nixpkgs-master。nixpkgs-unstable 暂无例外。新增普通软件直接使用 pkgs，需要例外时只将包名加入一个列表。独立打包的软件仍按各自的版本和哈希构建。根目录按需包使用相同的版本策略，各项目模板保留独立锁文件。
 
 在一台机器上按需执行 `nix flake update nixpkgs home-manager`、`nix flake update nixpkgs-master` 或 `nix flake update nixpkgs-unstable`，检查并提交 flake.lock。其他机器检出同一提交后重建，无需分别更新锁文件。
 

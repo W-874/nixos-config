@@ -5,7 +5,6 @@
     # AI development
     chatgpt
     codex
-    omp
     antigravity-hub
     antigravity-ide
     antigravity-cli

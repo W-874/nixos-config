@@ -16,7 +16,6 @@ let
     master = [
       "chatgpt"
       "codex"
-      "omp"
       "antigravity-hub"
       "antigravity-ide"
       "antigravity-cli"
