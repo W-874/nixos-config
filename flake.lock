@@ -106,11 +106,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798026027,
-        "narHash": "sha256-li3iILDxRzylyaYn+kYDgDlfwD5FIoCPam6nZ1XFE4w=",
+        "lastModified": 1798082607,
+        "narHash": "sha256-DAXj0jX+46uemUvvJ5kVpjyEiYWtOMypVj3fqdG+kb4=",
         "owner": "W-874",
         "repo": "Serial-Experiments-Shell",
-        "rev": "65a57a6362c299d1d513f4e89598fa3af6344537",
+        "rev": "a246e06cdfd63a6cc8c421f4471ad238b5c1cb3d",
         "type": "github"
       },
       "original": {
