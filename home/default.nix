@@ -14,6 +14,7 @@
     ./development.nix
     ./multimedia.nix
     ./rime.nix
+    ./ses.nix
   ];
 
   home.stateVersion = "26.11";

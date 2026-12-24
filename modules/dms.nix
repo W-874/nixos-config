@@ -3,7 +3,7 @@
 {
   programs.dux-shell = {
     enable = true;
-    systemd.enable = true;
+    systemd.enable = false;
   };
 
   services.displayManager.dux-greeter = {

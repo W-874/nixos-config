@@ -12,6 +12,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    ses = {
+      url = "github:W-874/Serial-Experiments-Shell";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     home-manager = {
       url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -19,7 +24,7 @@
   };
 
   outputs =
-    {
+    inputs@{
       nixpkgs,
       nixpkgs-master,
       nixpkgs-unstable,
@@ -54,6 +59,7 @@
             {
               networking.hostName = name;
               nixpkgs.overlays = [ versions ];
+	      home-manager.extraSpecialArgs = { inherit inputs; };
             }
           ];
         };

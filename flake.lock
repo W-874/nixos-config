@@ -57,6 +57,22 @@
         "type": "github"
       }
     },
+    "nixpkgs-master": {
+      "locked": {
+        "lastModified": 1797834568,
+        "narHash": "sha256-N7rXW6DMDK10CblCSrS01EVbQOq9UejhAR6X0Z9Wc04=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "ff6e8e44fe8aeef391ffa99cb60140ebb52831d5",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "master",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "nixpkgs-unstable": {
       "locked": {
         "lastModified": 1797189117,
@@ -78,23 +94,28 @@
         "home-manager": "home-manager",
         "linuxqq-wayland-fix": "linuxqq-wayland-fix",
         "nixpkgs": "nixpkgs",
+        "nixpkgs-master": "nixpkgs-master",
         "nixpkgs-unstable": "nixpkgs-unstable",
-        "nixpkgs-master": "nixpkgs-master"
+        "ses": "ses"
       }
     },
-    "nixpkgs-master": {
+    "ses": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
       "locked": {
-        "lastModified": 1797834568,
-        "narHash": "sha256-N7rXW6DMDK10CblCSrS01EVbQOq9UejhAR6X0Z9Wc04=",
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "ff6e8e44fe8aeef391ffa99cb60140ebb52831d5",
+        "lastModified": 1798026027,
+        "narHash": "sha256-li3iILDxRzylyaYn+kYDgDlfwD5FIoCPam6nZ1XFE4w=",
+        "owner": "W-874",
+        "repo": "Serial-Experiments-Shell",
+        "rev": "65a57a6362c299d1d513f4e89598fa3af6344537",
         "type": "github"
       },
       "original": {
-        "owner": "NixOS",
-        "ref": "master",
-        "repo": "nixpkgs",
+        "owner": "W-874",
+        "repo": "Serial-Experiments-Shell",
         "type": "github"
       }
     }
