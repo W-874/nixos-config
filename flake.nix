@@ -7,6 +7,11 @@
     nixpkgs-master.url = "github:NixOS/nixpkgs/master";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
 
+    niri = {
+      url = "git+https://github.com/niri-wm/niri.git?ref=main";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
+
     linuxqq-wayland-fix = {
       url = "github:yigexuanmu/linuxqq-wayland-fix-nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -58,6 +63,7 @@
             (./hosts + "/${name}/configuration.nix")
             {
               networking.hostName = name;
+              programs.niri.package = inputs.niri.packages.${system}.niri;
               nixpkgs.overlays = [ versions ];
 	      home-manager.extraSpecialArgs = { inherit inputs; };
             }

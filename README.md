@@ -11,7 +11,7 @@
 
 所有主机共用锁定的 NixOS 26.11 和 Home Manager release-26.11。Home Manager 复用系统包集。硬件选项仍由各主机声明，home-pc 的 linuxPackages_latest 和配套 NVIDIA 驱动也来自 stable，切换前请先构建检查。
 
-[版本例外](overlays/versions.nix) 统一管理显式选源。ChatGPT、Codex 和三个 Antigravity 包跟随锁定的 nixpkgs-master。nixpkgs-unstable 暂无例外。新增普通软件直接使用 pkgs，需要例外时只将包名加入一个列表。独立打包的软件仍按各自的版本和哈希构建。根目录按需包使用相同的版本策略，各项目模板保留独立锁文件。
+[版本例外](overlays/versions.nix) 统一管理显式选源。ChatGPT、Codex 和三个 Antigravity 包跟随锁定的 nixpkgs-master。niri 使用上游 main 的 flake，提交由 flake.lock 固定，构建依赖跟随 nixpkgs-unstable。用 `nix flake update niri` 单独更新。新增普通软件直接使用 pkgs，需要例外时只将包名加入一个列表。独立打包的软件仍按各自的版本和哈希构建。根目录按需包使用相同的版本策略，各项目模板保留独立锁文件。
 
 在一台机器上按需执行 `nix flake update nixpkgs home-manager`、`nix flake update nixpkgs-master` 或 `nix flake update nixpkgs-unstable`，检查并提交 flake.lock。其他机器检出同一提交后重建，无需分别更新锁文件。
 
@@ -48,7 +48,7 @@ git fsck --full
 | home-pc 的引导链 | 保留已受信的外部 systemd-boot。核对 /efi 的 ESP 和 /boot 的 XBOOTLDR。签名钩子在部署时需要 /var/lib/sbctl/keys/db/db.key 与 db.pem，按原机受控离线备份恢复，父目录和文件仅 root 可访问。证书必须与主机声明相符。构建无需私钥。不得把密钥读进 Nix Store。 |
 | 启动偏好 | 本机 EFI 默认模式为 nixos-home-pc-*.efi，菜单 3 秒。这是固件变量，不随 Git 同步。换机先核实真实入口，不复制固件变量。 |
 | 用户与网络 | 从可信备份单独恢复 ~/.ssh、~/.gnupg 或使用现有硬件令牌。Git 身份、签名、应用登录、代理订阅、密码库均由用户维护。NetworkManager 的 /etc/NetworkManager/system-connections 由系统或管理员重新配置。 |
-| 桌面偏好 | ~/.config/dms 与 ~/.local/state/dms 由应用管理。首次启动由锁定包提供默认值。依据基线在 UI 逐项复核，按显示器重新配置输出，按需选择壁纸。不得复制会话、剪贴板或搜索历史。Alacritty 的 dank-theme.toml 由动态主题生成。 |
+| 桌面偏好 | ~/.config/dms 与 ~/.local/state/dms 由应用管理。首次启动由锁定包提供默认值。依据基线在 UI 逐项复核，按显示器重新配置输出，按需选择壁纸。不得复制会话、剪贴板或搜索历史。Home Manager 在重建时从 SES 配置生成 Alacritty 的 ses.toml。 |
 | 下载与硬件 | 需要可访问的 Nix 缓存或上游固定哈希资源，包括 MiSans、万象语法模型、Helium、QQ 与 CC Switch。锁定哈希不能保证第三方永久提供下载。VM 共享和 work-pc 数据卷需另行提供。 |
 
 .gitignore 是误操作防线。提交前仍须审查 git diff --cached 和新文件，尤其是已跟踪文件、私有 URL、Wi-Fi、认证材料和硬件标识。不要将秘密放入 Flake 源树或通过路径插值引用。
