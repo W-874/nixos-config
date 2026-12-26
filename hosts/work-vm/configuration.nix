@@ -1,16 +1,23 @@
-{ pkgs, ... }:
+{
+  config,
+  pkgs,
+  username,
+  ...
+}:
 
 {
   imports = [ ./hardware-configuration.nix ];
 
-  boot.loader.systemd-boot.enable = true;
-  boot.loader.efi.canTouchEfiVariables = true;
-  boot.kernelPackages = pkgs.linuxPackages_latest;
+  boot = {
+    loader.systemd-boot.enable = true;
+    loader.efi.canTouchEfiVariables = true;
+    kernelPackages = pkgs.linuxPackages_latest;
+  };
 
   zramSwap.enable = true;
 
   virtualisation.vmware.guest.enable = true;
-  fileSystems."/home/walker874/Downloads" = {
+  fileSystems."${config.users.users.${username}.home}/Downloads" = {
     device = ".host:/Downloads";
     fsType = "fuse.vmhgfs-fuse";
     options = [

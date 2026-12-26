@@ -7,7 +7,6 @@
   boot.loader.efi.canTouchEfiVariables = true;
   zramSwap.enable = true;
 
-  hardware.enableRedistributableFirmware = true;
   hardware.bluetooth.enable = true;
   hardware.graphics.extraPackages = [ pkgs.intel-media-driver ];
   services.thermald.enable = true;

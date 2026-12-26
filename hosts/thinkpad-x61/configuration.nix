@@ -1,27 +1,25 @@
-{ config, pkgs, ... }:
+{ pkgs, username, ... }:
 
 {
   imports = [ ./hardware-configuration.nix ];
 
-  boot.loader.grub = {
-    enable = true;
-    device = "/dev/sda";
-    efiSupport = false;
-    configurationLimit = 10;
+  boot = {
+    loader.grub = {
+      enable = true;
+      device = "/dev/sda";
+      efiSupport = false;
+      configurationLimit = 10;
+    };
+
+    loader.timeout = 3;
+    kernelPackages = pkgs.linuxPackages_latest;
   };
 
-  boot.loader.timeout = 3;
-  boot.kernelPackages = pkgs.linuxPackages_latest;
-
-  users.users.walker874 = {
+  users.users.${username} = {
     uid = 1000;
     extraGroups = [ "video" ];
   };
 
-  security.sudo.wheelNeedsPassword = true;
-
-  hardware.enableRedistributableFirmware = true;
-  hardware.cpu.intel.updateMicrocode = true;
   hardware.bluetooth.enable = true;
 
   services.libinput.enable = true;

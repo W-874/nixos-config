@@ -1,25 +1,28 @@
-{ config, pkgs, ... }:
+{
+  pkgs,
+  username,
+  ...
+}:
 
 {
   imports = [ ./hardware-configuration.nix ];
 
-  boot.loader.systemd-boot.enable = true;
-  boot.loader.efi.canTouchEfiVariables = true;
-  boot.kernelPackages = pkgs.linuxPackages_latest;
-  boot.resumeDevice = (builtins.head config.swapDevices).device;
+  boot = {
+    loader.systemd-boot.enable = true;
+    loader.efi.canTouchEfiVariables = true;
+    kernelPackages = pkgs.linuxPackages_latest;
+  };
 
-  users.users.walker874 = {
+  users.users.${username} = {
     uid = 1000;
     extraGroups = [ "video" ];
   };
-  security.sudo.wheelNeedsPassword = true;
 
-  hardware.enableRedistributableFirmware = true;
   hardware.bluetooth.enable = true;
   services.thermald.enable = true;
   services.libinput.enable = true;
 
-  # Preserve the existing LocalSend ingress policy on this host only.
+  # Only this host accepts inbound LocalSend transfers.
   programs.localsend.openFirewall = true;
 
   system.stateVersion = "26.05";
