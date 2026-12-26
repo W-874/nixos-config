@@ -1,4 +1,9 @@
-{ ses, pkgs, ... }:
+{
+  config,
+  ses,
+  pkgs,
+  ...
+}:
 
 {
   imports = [
@@ -9,12 +14,6 @@
     enable = true;
     systemd.enable = true;
 
-    fontPackages = with pkgs; [
-      jetbrains-mono
-      nerd-fonts.jetbrains-mono
-      noto-fonts-cjk-sans
-    ];
-
     settings = {
       version = 2;
 
@@ -23,7 +22,6 @@
           enable = true;
           mode = "fill";
           color = "#000000";
-          # Change the image with ses wallpaper set.
         };
 
         tray.enable = true;
@@ -76,5 +74,12 @@
         ];
       };
     };
+  };
+
+  xdg.configFile."alacritty/ses.toml".source = ses.lib.exportTheme {
+    inherit pkgs;
+    package = config.programs.ses.package;
+    configFile = config.xdg.configFile."ses/config.toml".source;
+    template = "${ses}/examples/themes/alacritty.toml.tmpl";
   };
 }

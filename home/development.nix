@@ -2,7 +2,6 @@
 
 {
   home.packages = with pkgs; [
-    # AI development
     chatgpt
     codex
     antigravity-hub
@@ -10,13 +9,11 @@
     antigravity-cli
     cc-switch
 
-    # Runtime
     nodejs
     bun
     uv
     python3
 
-    # Development utilities
     gh
     lazygit
     delta
@@ -35,7 +32,6 @@
 
   programs.direnv = {
     enable = true;
-    enableFishIntegration = true;
     nix-direnv.enable = true;
   };
 }

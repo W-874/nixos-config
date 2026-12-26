@@ -1,5 +1,4 @@
-
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 
 {
   programs.fuzzel = {
@@ -8,7 +7,7 @@
     settings = {
       main = {
         font = "JetBrainsMono Nerd Font:size=11";
-        terminal = "${pkgs.alacritty}/bin/alacritty";
+        terminal = lib.getExe pkgs.alacritty;
         prompt = "❯ ";
         layer = "overlay";
         width = 40;
@@ -35,4 +34,3 @@
     };
   };
 }
-
