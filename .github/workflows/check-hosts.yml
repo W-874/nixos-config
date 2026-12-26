@@ -18,15 +18,22 @@ jobs:
         with:
           persist-credentials: false
       - uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31
-      - name: Check locked flake and evaluate each system
+      - name: Check all systems, package consistency and Nix style
+        run: nix flake check --no-update-lock-file --print-build-logs
+      - name: Evaluate each project with its own lock
         shell: bash
         run: |
           set -euo pipefail
-          nix flake check --no-build --no-update-lock-file
-          hosts=$(nix eval --no-update-lock-file --json .#nixosConfigurations --apply builtins.attrNames)
-          jq -e 'length > 0' <<< "$hosts" >/dev/null
-          while IFS= read -r host; do
-            echo "Evaluating $host"
-            nix eval --no-update-lock-file --raw ".#nixosConfigurations.$host.config.system.build.toplevel.drvPath"
-            echo
-          done < <(jq -r '.[]' <<< "$hosts")
+          for template in templates/*; do
+            test -d "$template" || continue
+            name=${template##*/}
+            echo "Checking $name"
+            (
+              cd "$(mktemp -d)"
+              nix flake init -t "$GITHUB_WORKSPACE#$name"
+              test -f .envrc
+              test -f .gitignore
+              test -f flake.lock
+              nix flake check --no-build --no-update-lock-file
+            )
+          done

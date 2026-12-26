@@ -69,6 +69,8 @@
           ];
         };
 
+      nixosConfigurations = lib.mapAttrs mkHost hosts;
+
       projects = lib.filterAttrs (_: kind: kind == "directory") (builtins.readDir ./templates);
       templates = lib.mapAttrs (name: _: {
         path = ./templates + "/${name}";
@@ -76,8 +78,15 @@
       }) projects;
     in
     {
-      inherit templates;
-      nixosConfigurations = lib.mapAttrs mkHost hosts;
+      inherit nixosConfigurations templates;
+      checks.${system} = import ./checks.nix {
+        inherit
+          lib
+          pkgs
+          nixosConfigurations
+          templates
+          ;
+      };
       formatter.${system} = pkgs.nixfmt;
 
       devShells.${system} = lib.mapAttrs (
