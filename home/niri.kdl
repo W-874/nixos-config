@@ -179,6 +179,32 @@ include optional=true "dms/outputs.kdl"
 include optional=true "dms/cursor.kdl"
 include optional=true "dms/input.kdl"
 
-// Later binds take precedence. Keep local additions and give shared keys the final say.
-include optional=true "dms/binds.kdl"
 include "dms-defaults.kdl"
+include optional=true "dms/binds.kdl"
+
+// Last binding wins. Old DMS keymaps target an IPC daemon that SES replaces.
+binds {
+    Mod+Alt+L repeat=false hotkey-overlay-title="Lock Screen" { spawn "hyprlock"; }
+    Mod+Shift+Slash { show-hotkey-overlay; }
+    Mod+Space repeat=false { spawn "ses" "toggle" "launcher"; }
+    Alt+Space repeat=false { spawn "ses" "toggle" "launcher"; }
+    Mod+A repeat=false { spawn "ses" "toggle" "control-center"; }
+    Mod+D repeat=false { spawn "ses" "toggle" "hub"; }
+    Mod+M repeat=false { spawn "ses" "toggle" "media"; }
+    Mod+V repeat=false { spawn "ses" "toggle" "clipboard"; }
+    Mod+X repeat=false { spawn "ses" "toggle" "session"; }
+    Mod+Ctrl+N repeat=false { spawn "ses" "toggle" "notifications"; }
+
+    XF86AudioRaiseVolume allow-when-locked=true { spawn "wpctl" "set-volume" "-l" "1.0" "@DEFAULT_AUDIO_SINK@" "3%+"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "3%-"; }
+    Ctrl+XF86AudioRaiseVolume allow-when-locked=true { spawn "playerctl" "volume" "0.03+"; }
+    Ctrl+XF86AudioLowerVolume allow-when-locked=true { spawn "playerctl" "volume" "0.03-"; }
+    XF86AudioMute allow-when-locked=true repeat=false { spawn "ses" "key" "mute"; }
+    XF86AudioMicMute allow-when-locked=true repeat=false { spawn "ses" "key" "mic-mute"; }
+    XF86AudioPlay allow-when-locked=true repeat=false { spawn "ses" "key" "play-pause"; }
+    XF86AudioPause allow-when-locked=true repeat=false { spawn "ses" "key" "play-pause"; }
+    XF86AudioPrev allow-when-locked=true repeat=false { spawn "ses" "key" "previous"; }
+    XF86AudioNext allow-when-locked=true repeat=false { spawn "ses" "key" "next"; }
+    XF86MonBrightnessUp allow-when-locked=true { spawn "ses" "key" "brightness-up"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn "ses" "key" "brightness-down"; }
+}
