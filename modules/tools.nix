@@ -10,12 +10,22 @@
   };
   environment.variables.VISUAL = "nvim";
 
+  boot.supportedFilesystems = [
+    "ntfs"
+    "exfat"
+  ];
+
   environment.systemPackages = with pkgs; [
+    godot
+    vulkan-tools
+    git-lfs
+    gcc
+    gnumake
+    cmake
+    ninja
+    pkg-config
+
     xxd
-    lm_sensors
-    v4l-utils
-    (pkgs.nvtop or pkgs.nvtopPackages.full)
-    curl
     wget
     git
     fastfetch
@@ -23,17 +33,19 @@
     ripgrep
     fd
     unzip
-    pciutils
-    usbutils
     zip
     _7zz
     file
-    rsync
     aria2
     tmux
     nix-output-monitor
     nix-tree
 
+    lm_sensors
+    v4l-utils
+    nvtopPackages.full
+    pciutils
+    usbutils
     android-tools
     scrcpy
     libva-utils
@@ -41,14 +53,9 @@
     powertop
     smartmontools
     nvme-cli
+    # Keep the recovery tools available even on hosts without a Btrfs mount.
     btrfs-progs
     gparted
-    exfatprogs
     libmtp
-  ];
-
-  boot.supportedFilesystems = [
-    "ntfs"
-    "exfat"
   ];
 }

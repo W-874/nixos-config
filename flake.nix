@@ -59,7 +59,7 @@
             nixpkgs.nixosModules.readOnlyPkgs
             home-manager.nixosModules.home-manager
             linuxqq-wayland-fix.nixosModules.default
-            ./modules/workstation.nix
+            ./modules
             (./hosts + "/${name}/configuration.nix")
             {
               nixpkgs.pkgs = pkgs;

@@ -1,9 +1,9 @@
-{ pkgs, ... }:
+{ pkgs, username, ... }:
 
 {
   environment.systemPackages = [ pkgs.sparkle ];
 
-  users.groups.sparkle-tun.members = [ "walker874" ];
+  users.groups.sparkle-tun.members = [ username ];
   security.wrappers.sparkle-mihomo = {
     source = "${pkgs.mihomo}/bin/mihomo";
     owner = "root";

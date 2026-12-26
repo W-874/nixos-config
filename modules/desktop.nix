@@ -1,25 +1,55 @@
-
-{ pkgs, ... }:
+{
+  config,
+  pkgs,
+  username,
+  ...
+}:
 
 {
-  services.gnome.gcr-ssh-agent.enable = false;
+  programs = {
+    niri.enable = true;
+    xwayland.enable = true;
+    hyprlock.enable = true;
 
-  programs.niri.enable = true;
+    dux-shell = {
+      enable = true;
+      # SES owns the session. The greeter and niri defaults still use DMS.
+      systemd.enable = false;
+    };
 
-  hardware.graphics.enable = true;
-  security.polkit.enable = true;
-  security.rtkit.enable = true;
-
-  services.dbus.enable = true;
-
-  services.pipewire = {
-    enable = true;
-    alsa.enable = true;
-    alsa.support32Bit = true;
-    pulse.enable = true;
+    thunar = {
+      enable = true;
+      package = pkgs.ses-thunar;
+      plugins = with pkgs; [
+        thunar-archive-plugin
+        thunar-volman
+      ];
+    };
   };
 
+  security.rtkit.enable = true;
+  services = {
+    displayManager.dux-greeter = {
+      enable = true;
+      compositor.name = "niri";
+      configHome = config.users.users.${username}.home;
+    };
+    pipewire = {
+      enable = true;
+      alsa.enable = true;
+      alsa.support32Bit = true;
+      pulse.enable = true;
+    };
+    upower.enable = true;
+    power-profiles-daemon.enable = true;
+    gvfs.enable = true;
+    tumbler.enable = true;
+  };
+
+  environment.sessionVariables.NIXOS_OZONE_WL = "1";
   environment.systemPackages = with pkgs; [
+    cliphist
+    qt6.qtwayland
     xwayland-satellite
     wl-clipboard
     grim
@@ -38,25 +68,4 @@
     wf-recorder
     polkit_gnome
   ];
-
-  services.gnome.gnome-keyring.enable = true;
-  services.gvfs.enable = true;
-  services.tumbler.enable = true;
-  services.udisks2.enable = true;
-  programs.hyprlock.enable = true;
-  programs.xwayland.enable = true;
-  programs.thunar = {
-    package = pkgs.ses-thunar;
-    enable = true;
-    plugins = with pkgs; [
-      thunar-archive-plugin
-      thunar-volman
-    ];
-  };
-  programs.xfconf.enable = true;
-
-  environment.sessionVariables = {
-    NIXOS_OZONE_WL = "1";
-  };
 }
-
