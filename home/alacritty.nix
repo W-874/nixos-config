@@ -1,13 +1,20 @@
-{ config, inputs, dotfilesDirectory, mutableDotfiles, pkgs, ... }:
+{
+  config,
+  ses,
+  dotfilesDirectory,
+  mutableDotfiles,
+  pkgs,
+  ...
+}:
 
 {
   home.packages = [ pkgs.alacritty ];
 
-  xdg.configFile."alacritty/ses.toml".source = inputs.ses.lib.exportTheme {
+  xdg.configFile."alacritty/ses.toml".source = ses.lib.exportTheme {
     inherit pkgs;
     package = config.programs.ses.package;
     configFile = config.xdg.configFile."ses/config.toml".source;
-    template = "${inputs.ses}/examples/themes/alacritty.toml.tmpl";
+    template = "${ses}/examples/themes/alacritty.toml.tmpl";
   };
 
   xdg.configFile."alacritty/alacritty.toml".source =

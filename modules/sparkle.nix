@@ -1,13 +1,7 @@
 { pkgs, ... }:
 
-let
-  # The stock Linux UI expects setuid. Use only the NixOS-managed core instead.
-  sparkle = pkgs.sparkle.overrideAttrs (old: {
-    patches = (old.patches or [ ]) ++ [ ./sparkle-nixos.patch ];
-  });
-in
 {
-  environment.systemPackages = [ sparkle ];
+  environment.systemPackages = [ pkgs.sparkle ];
 
   users.groups.sparkle-tun.members = [ "walker874" ];
   security.wrappers.sparkle-mihomo = {

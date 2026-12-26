@@ -1,28 +1,32 @@
-{ nixpkgs-master, nixpkgs-unstable }:
+{
+  nixpkgs-master,
+  nixpkgs-unstable,
+  niri,
+}:
 
 _final: prev:
 let
-  load = source: import source {
-    system = prev.stdenv.hostPlatform.system;
-    config.allowUnfree = true;
-  };
+  inherit (prev.stdenv.hostPlatform) system;
+  load =
+    source:
+    import source {
+      inherit system;
+      config.allowUnfree = true;
+    };
   sources = {
     master = load nixpkgs-master;
     unstable = load nixpkgs-unstable;
   };
 
-  # Explicit exceptions only. Everything else stays on the shared stable base.
   exceptions = {
-    master = [
-      "chatgpt"
-      "codex"
-      "antigravity-hub"
-      "antigravity-ide"
-      "antigravity-cli"
-    ];
-    unstable = [ ];
+    chatgpt = "master";
+    codex = "master";
+    antigravity-hub = "master";
+    antigravity-ide = "master";
+    antigravity-cli = "master";
   };
 in
-assert prev.lib.intersectLists exceptions.master exceptions.unstable == [ ];
-prev.lib.genAttrs exceptions.master (name: sources.master.${name})
-// prev.lib.genAttrs exceptions.unstable (name: sources.unstable.${name})
+prev.lib.mapAttrs (name: channel: sources.${channel}.${name}) exceptions
+// {
+  niri = niri.packages.${system}.niri;
+}

@@ -1,7 +1,7 @@
 { pkgs, ... }:
 {
   home.packages = with pkgs; [
-    (callPackage ../pkgs/helium.nix { })
+    helium
     wechat
     feishu
     discord

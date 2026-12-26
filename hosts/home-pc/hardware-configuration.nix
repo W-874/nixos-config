@@ -1,5 +1,5 @@
 # Based on nixos-generate-config for the mounted home-pc target.
-{ lib, modulesPath, ... }:
+{ modulesPath, ... }:
 
 let
   btrfs = subvol: {
@@ -11,7 +11,6 @@ in
 {
   imports = [ (modulesPath + "/installer/scan/not-detected.nix") ];
 
-  nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
   boot.initrd.availableKernelModules = [ "xhci_pci" "ahci" "nvme" "usbhid" ];
   boot.kernelModules = [ "kvm-intel" ];
   hardware.cpu.intel.updateMicrocode = true;

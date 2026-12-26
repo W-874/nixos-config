@@ -31,60 +31,65 @@
   outputs =
     inputs@{
       nixpkgs,
-      nixpkgs-master,
-      nixpkgs-unstable,
       home-manager,
       linuxqq-wayland-fix,
+      ses,
       ...
     }:
     let
-      hosts = nixpkgs.lib.filterAttrs (
-        name: kind: kind == "directory" && builtins.pathExists (./hosts + "/${name}/configuration.nix")
-      ) (builtins.readDir ./hosts);
-      # Project templates are self-contained and also define the shared shells.
+      inherit (nixpkgs) lib;
       system = "x86_64-linux";
-      profiles = builtins.attrNames (
-        nixpkgs.lib.filterAttrs (_: kind: kind == "directory") (builtins.readDir ./templates)
-      );
-      template = name: ./templates + "/${name}";
-      versions = import ./overlays/versions.nix { inherit nixpkgs-master nixpkgs-unstable; };
-      tools = import nixpkgs {
-        overlays = [ versions ];
+      pkgs = import nixpkgs {
         inherit system;
         config.allowUnfree = true;
+        overlays = [
+          (import ./overlays/versions.nix { inherit (inputs) nixpkgs-master nixpkgs-unstable niri; })
+          (import ./pkgs)
+        ];
       };
+
+      hosts = lib.filterAttrs (
+        name: kind: kind == "directory" && builtins.pathExists (./hosts + "/${name}/configuration.nix")
+      ) (builtins.readDir ./hosts);
+
       mkHost =
         name: _:
-        nixpkgs.lib.nixosSystem {
+        lib.nixosSystem {
           modules = [
+            nixpkgs.nixosModules.readOnlyPkgs
+            home-manager.nixosModules.home-manager
             linuxqq-wayland-fix.nixosModules.default
             ./modules/workstation.nix
-            home-manager.nixosModules.home-manager
             (./hosts + "/${name}/configuration.nix")
             {
+              nixpkgs.pkgs = pkgs;
               networking.hostName = name;
-              programs.niri.package = inputs.niri.packages.${system}.niri;
-              nixpkgs.overlays = [ versions ];
-	      home-manager.extraSpecialArgs = { inherit inputs; };
+              home-manager.extraSpecialArgs = { inherit ses; };
             }
           ];
         };
+
+      projects = lib.filterAttrs (_: kind: kind == "directory") (builtins.readDir ./templates);
+      templates = lib.mapAttrs (name: _: {
+        path = ./templates + "/${name}";
+        description = "${name} development environment for ${system}";
+      }) projects;
     in
     {
-      nixosConfigurations = builtins.mapAttrs mkHost hosts;
-      templates = nixpkgs.lib.genAttrs profiles (name: {
-        path = template name;
-        description = "${name} development environment for ${system}";
-      });
-      devShells.${system} = nixpkgs.lib.genAttrs profiles (
-        name:
+      inherit templates;
+      nixosConfigurations = lib.mapAttrs mkHost hosts;
+      formatter.${system} = pkgs.nixfmt;
+
+      devShells.${system} = lib.mapAttrs (
+        _: template:
         let
-          project = import (template name + "/flake.nix");
+          project = import (template.path + "/flake.nix");
         in
         (project.outputs { inherit nixpkgs; }).devShells.${system}.default
-      );
+      ) templates;
+
       packages.${system} = {
-        inherit (tools)
+        inherit (pkgs)
           firefox
           blender
           unityhub

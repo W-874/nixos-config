@@ -1,8 +1,8 @@
-{ inputs, pkgs, ... }:
+{ ses, pkgs, ... }:
 
 {
   imports = [
-    inputs.ses.homeManagerModules.default
+    ses.homeManagerModules.default
   ];
 
   programs.ses = {
@@ -46,7 +46,11 @@
 
       layout = {
         height = 26;
-        left = [ "launcher" "workspaces" "window-title" ];
+        left = [
+          "launcher"
+          "workspaces"
+          "window-title"
+        ];
         center = [ "clock" ];
         right = [
           "tray"
@@ -59,8 +63,17 @@
           "power"
         ];
 
-        control-center = [ "microphone" "clipboard" "lock" "night-light" ];
-        hidden = [ "calendar" "media" "notifications" ];
+        control-center = [
+          "microphone"
+          "clipboard"
+          "lock"
+          "night-light"
+        ];
+        hidden = [
+          "calendar"
+          "media"
+          "notifications"
+        ];
       };
     };
   };

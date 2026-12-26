@@ -7,7 +7,6 @@ let
   };
   fat = device: { inherit device; fsType = "vfat"; options = [ "umask=0077" ]; };
 in {
-  nixpkgs.hostPlatform = "x86_64-linux";
   system.stateVersion = "26.11";
   boot.initrd.availableKernelModules = [ "ahci" "sd_mod" "xhci_pci" "usb_storage" "uas" "usbhid" ];
   hardware.cpu.intel.updateMicrocode = true;

@@ -28,6 +28,5 @@
     [ { device = "/dev/disk/by-uuid/41a47f95-b7b2-4dd9-b51a-4f6609995fde"; }
     ];
 
-  nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
   hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
 }

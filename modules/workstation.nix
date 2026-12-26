@@ -14,6 +14,5 @@
     ./input-method.nix
     ./sparkle.nix
     ./yubikey.nix
-    ./cc-switch.nix
   ];
 }
