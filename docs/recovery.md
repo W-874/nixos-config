@@ -25,7 +25,7 @@ git fsck --full
 
 - 登录凭据、Git 身份、签名、密码库、代理订阅、应用登录和 NetworkManager 连接由本机或受控备份提供。按需恢复 `~/.ssh`、`~/.gnupg` 或使用[原有 YubiKey](yubikey.md)。SSH 服务端默认关闭。若确需启用，先准备授权公钥，保留控制台并测试新会话。
 - 在仓库和 Nix Store 外保存秘密。不要在 Nix 表达式中读取凭据内容。提交前检查新增文件及 `git diff --cached`，尤其注意私有地址、认证材料与网络配置。`.gitignore` 无法保护已跟踪文件。
-- Home Manager 由系统激活，冲突备份后缀为 `.backup`。部署前检查同名备份，保留个人修改，避免整目录覆盖。首次登录核对[桌面会话](desktop.md)、输入法及 SSH 代理。
+- Home Manager 由系统激活，冲突备份后缀为 `.backup`。检查会拒绝强制覆盖现有文件的声明。部署前核对同名备份，尤其是 `~/.config/fontconfig/conf.d/` 下的本地修改。首次登录核对[桌面会话](desktop.md)、输入法及 SSH 代理。
 - 预先确认可获取锁定资源，包括 MiSans、万象语法模型、Helium、QQ 和 CC Switch。哈希只能校验内容，无法保证上游持续提供下载。
 
 ```bash

@@ -13,6 +13,7 @@ let
       hm = config.home-manager;
       user = lib.head (lib.attrValues hm.users);
       account = config.users.users.${user.home.username};
+      forcedFiles = lib.filterAttrs (_: file: file.enable && file.force) user.home.file;
       definitions = options.environment.systemPackages.definitionsWithLocations;
       from = directory: def: lib.hasPrefix "${toString directory}/" def.file;
       packagesFrom = predicate: lib.concatMap (d: d.value) (lib.filter predicate definitions);
@@ -40,6 +41,9 @@ let
       && lib.length (lib.attrNames hm.users) == 1
       && lib.elem (toString ./modules) options.home-manager.users.files
     ) "${name}: missing shared Home Manager configuration";
+    assert lib.assertMsg (
+      forcedFiles == { }
+    ) "${name}: Home Manager would overwrite ${lib.concatStringsSep ", " (lib.attrNames forcedFiles)}";
     assert lib.assertMsg (
       packagesFrom (from ./hosts) == [ ] && map toString account.packages == [ (toString user.home.path) ]
     ) "${name}: declare applications in a shared module";

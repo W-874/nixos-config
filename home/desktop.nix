@@ -34,6 +34,10 @@ in
       "niri/config.kdl".source = dotfile ./niri.kdl;
       # Do not take ownership of the writable dms/binds.kdl from older installs.
       "niri/dms-defaults.kdl".source = dmsBinds;
+
+      # Home Manager otherwise overwrites regular files left by font installers.
+      "fontconfig/conf.d/10-hm-fonts.conf".force = false;
+      "fontconfig/conf.d/52-hm-default-fonts.conf".force = false;
     };
   };
 
