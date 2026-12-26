@@ -5,6 +5,7 @@
     ./applications.nix
     ./development.nix
     ./desktop.nix
+    ./fastfetch
     ./fuzzel.nix
     ./rime.nix
     ./ses.nix
