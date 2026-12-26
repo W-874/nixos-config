@@ -38,25 +38,25 @@ symlinkJoin {
   paths = [ base ];
   nativeBuildInputs = [ makeWrapper ];
   postBuild = ''
-    rm "$out/bin/thunar"
+    cd "$out"
+    rm bin/thunar
     makeWrapper "${base}/bin/thunar" "$out/bin/thunar" \
       --prefix GTK_MODULES : "${appearance}/lib/ses-thunar.so"
-    # Keep D-Bus and the user service on the same entry point.
-    for dir in lib/systemd/user share/dbus-1/services share/applications; do
-      if [ -L "$out/$dir" ]; then
-        rm "$out/$dir"
-        mkdir -p "$out/$dir"
-        cp -rs "${base}/$dir/." "$out/$dir/"
-      fi
-      for file in "$out/$dir"/*.service "$out/$dir"/*.desktop; do
-        [ -f "$file" ] || continue
-        rel="''${file#"$out/"}"
-        if grep -Fq "${base}/bin/thunar" "$file"; then
-          rm "$file"
-          substitute "${base}/$rel" "$file" \
-            --replace-fail "${base}/bin/thunar" "$out/bin/thunar"
-        fi
-      done
+
+    # Services use Thunar, a relative symlink to the lowercase executable.
+    for file in lib/systemd/user/thunar.service share/dbus-1/services/org.xfce.*.service; do
+      rm "$file"
+      substitute "${base}/$file" "$file" --replace-fail "${base}/bin/" "$out/bin/"
+    done
+
+    # Upstream links lib/systemd/user to share/systemd/user only without plugins.
+    if [ ! -L lib/systemd/user ]; then
+      ln -sf "$out/lib/systemd/user/thunar.service" share/systemd/user/thunar.service
+    fi
+
+    for file in share/applications/thunar{,-bulk-rename}.desktop; do
+      rm "$file"
+      substitute "${base}/$file" "$file" --replace-fail "Exec=thunar " "Exec=$out/bin/thunar "
     done
   '';
   passthru = { inherit appearance; };
