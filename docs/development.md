@@ -1,6 +1,6 @@
 # 工作站开发环境
 
-五台主机共享软件声明，主机保留各自的 nixpkgs 和 Home Manager。仓库提供的开发环境和按需程序默认取根锁文件的 stable 输入。模板面向启用了 flakes 和 nix-command 的 x86_64-linux，生成后不依赖本仓库。以下示例使用 fish。
+所有设备使用相同的系统包集和 Home Manager 配置。根开发环境取根锁中的 stable，按需程序与工作站使用同一份版本策略。模板面向启用了 flakes 和 nix-command 的 x86_64-linux，生成后不依赖本仓库。以下示例使用 fish。
 
 ## 临时使用
 
@@ -11,7 +11,9 @@ nix develop "$repo#rust"
 nix run "$repo#firefox"
 ```
 
-可按需运行 firefox、blender、unityhub、kicad、ghidra、obs-studio、android-studio、ollama、ollama-cuda、godot_4_8 和 podman-compose。若软件有多个入口，用 `nix shell "$repo#包名"` 后选择命令。Unity 编辑器和模型另行下载，仓库不代办登录、不启动推理服务。需要 Android Studio 继承 SDK 时，在 android 或 flutter 环境中启动。仅需本地虚拟机的主机可在配置的 imports 中加入 `../../modules/kvm.nix`，检查虚拟化支持和 libvirtd 组权限后重建，重新登录。移除导入可停用，不自动移除虚拟磁盘。
+可按需运行 firefox、blender、unityhub、kicad、ghidra、obs-studio、android-studio、ollama、ollama-cuda、godot_4_8 和 podman-compose。若软件有多个入口，用 `nix shell "$repo#包名"` 后选择命令。Unity 编辑器和模型另行下载，仓库不代办登录、不启动推理服务。需要 Android Studio 继承 SDK 时，在 android 或 flutter 环境中启动。
+
+如要在实体机上托管虚拟机，先核实硬件虚拟化和授权范围。当前没有主机启用 libvirtd。需要时由对应主机启用 `virtualisation.libvirtd` 并单独审核 `libvirtd` 组成员，重新登录后确认权限。图形客户端可在共享应用中添加 `virt-manager`。停用服务不会自动移除虚拟磁盘。
 
 ## 创建独立项目
 

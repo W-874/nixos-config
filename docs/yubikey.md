@@ -1,20 +1,12 @@
-# 在 X280 配置 YubiKey，跨机器使用 GPG 和 SSH
+# 跨设备使用 YubiKey、GPG 和 SSH
 
-X280、X230 和 work-vm 共用 [YubiKey 模块](../modules/yubikey.nix)。系统用 `pcscd` 访问读卡器，由 `gpg-agent` 同时处理 GPG 和 SSH，Qt Pinentry 负责询问口令。SSH 服务端默认关闭。需要远程登录时，先在主机配置中启用 `services.openssh.enable` 并配置授权公钥，保留本地控制台，验证新会话可登录后再切换。虚拟机还需把 USB 设备连接到来宾系统。
+所有设备共用[安全模块](../modules/security.nix)。系统用 `pcscd` 访问读卡器，由 `gpg-agent` 同时处理 GPG 和 SSH，Qt Pinentry 负责询问口令。SSH 服务端默认关闭。需要远程登录时，先在主机配置中启用 `services.openssh.enable` 并配置授权公钥，保留本地控制台，验证新会话可登录后再切换。虚拟机还需把 USB 设备连接到来宾系统。
 
-**只在一台可信机器上写卡一次。** 以后每台机器都只需要更新后的 OpenPGP 公钥和这把 YubiKey。以下用 Fish，假设你已有 GPG 主密钥，希望保留普通 OpenSSH Ed25519 私钥对应的 SSH 公钥。若主密钥在离线机上，在离线机完成第 2 至 5 节，X280 只执行第 1、6 节。
+**只在一台可信机器上写卡一次。** 以后每台机器都只需要更新后的 OpenPGP 公钥和这把 YubiKey。以下用 Fish，假设你已有 GPG 主密钥，希望保留普通 OpenSSH Ed25519 私钥对应的 SSH 公钥。若主密钥在离线机上，在离线机完成第 2 至 5 节，日常设备只执行第 1、6 节。
 
-## 1. 在 X280 应用配置
+## 1. 检查本机服务
 
-在本机终端操作，保留已有 SSH 会话或备用登录方式。确认工作区干净、当前分支为 `master`（整合完成后），再拉取和构建。
-
-```fish
-cd ~/nixos-config
-git status -sb
-git pull --ff-only && nixos-rebuild build --flake .#thinkpad-x280
-```
-
-构建成功后执行 `sudo nixos-rebuild test --flake .#thinkpad-x280`。检查下面两个命令，三个 socket 都应为 `active`。若旧会话尚未加载用户单元，先完全注销再登录并复查。确认 SSH 和桌面正常后执行 `sudo nixos-rebuild switch --flake .#thinkpad-x280`，完全注销并重新登录，让新会话使用正确的代理。
+按[仓库说明](../README.md)完成本机配置后，在普通用户会话中确认三个 socket 都是 `active`。保留备用登录方式。若旧会话尚未加载用户单元，完全注销再登录并复查。
 
 ```fish
 systemctl is-active pcscd.socket
@@ -144,9 +136,9 @@ env GNUPGHOME="$CHECK" gpgconf --kill all
 
 用 `gpg --card-status` 逐个核对卡槽指纹。然后运行 `gpgconf --kill all`、`exit` 退出临时 Fish。确认已经回到日常环境后，清理本次创建的两个临时密钥环目录（`yubikey.*` 和 `yubikey-check.*`），不要删除日常密钥环或备份。卸载加密介质。
 
-## 6. 在 X280 和其他机器使用
+## 6. 在日常设备上使用
 
-先在每台机器应用其对应的 Flake 目标（`thinkpad-x280`、`thinkpad-x230`、`work-vm`）。在普通用户的日常会话里，把下方路径换成两个公开文件的实际位置。插卡后先核对第一条命令列出的指纹，再导入公钥。
+在每台设备上完成第 1 节。在普通用户的日常会话里，把下方路径换成两个公开文件的实际位置。插卡后先核对第一条命令列出的指纹，再导入公钥。
 
 ```fish
 gpg --show-keys --with-subkey-fingerprint ~/yubikey-public/public.asc
