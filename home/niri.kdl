@@ -14,6 +14,11 @@ input {
     }
 }
 
+cursor {
+    xcursor-theme "Bibata-Modern-Classic"
+    xcursor-size 24
+}
+
 layout {
     gaps 4
 
