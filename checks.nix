@@ -72,6 +72,14 @@ let
         addons = map toString config.i18n.inputMethod.fcitx5.addons;
       };
       inherit (config.time) timeZone;
+      ssh = {
+        inherit (config.services.openssh) enable openFirewall ports;
+        inherit (config.services.openssh.settings)
+          PermitRootLogin
+          PasswordAuthentication
+          KbdInteractiveAuthentication
+          ;
+      };
     };
 
   summaries = lib.mapAttrs summarize nixosConfigurations;

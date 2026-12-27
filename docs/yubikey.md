@@ -1,6 +1,6 @@
 # 跨设备使用 YubiKey、GPG 和 SSH
 
-所有设备共用[安全模块](../modules/security.nix)。系统用 `pcscd` 访问读卡器，由 `gpg-agent` 同时处理 GPG 和 SSH，Qt Pinentry 负责询问口令。SSH 服务端默认关闭。需要远程登录时，先在主机配置中启用 `services.openssh.enable` 并配置授权公钥，保留本地控制台，验证新会话可登录后再切换。虚拟机还需把 USB 设备连接到来宾系统。
+所有设备共用[安全模块](../modules/security.nix)。系统用 `pcscd` 访问读卡器，由 `gpg-agent` 同时处理 GPG 和 SSH，Qt Pinentry 负责询问口令。SSH 服务端已统一启用。将授权公钥部署到目标机后，保留本地控制台，用新会话验证公钥登录，再按[恢复指南](recovery.md#账户与服务)关闭密码登录。虚拟机还需把 USB 设备连接到来宾系统。
 
 **只在一台可信机器上写卡一次。** 以后每台机器都只需要更新后的 OpenPGP 公钥和这把 YubiKey。以下用 Fish，假设你已有 GPG 主密钥，希望保留普通 OpenSSH Ed25519 私钥对应的 SSH 公钥。若主密钥在离线机上，在离线机完成第 2 至 5 节，日常设备只执行第 1、6 节。
 

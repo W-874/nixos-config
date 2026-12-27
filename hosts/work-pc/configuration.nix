@@ -18,7 +18,6 @@
 
   zramSwap.enable = true;
   services.fstrim.enable = true;
-  services.openssh.enable = false;
 
   system.stateVersion = "26.11";
 }

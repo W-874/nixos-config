@@ -3,10 +3,15 @@
 {
   security.sudo.wheelNeedsPassword = true;
 
-  services.openssh.settings = {
-    PermitRootLogin = "no";
-    PasswordAuthentication = false;
-    KbdInteractiveAuthentication = false;
+  services.openssh = {
+    enable = true;
+    openFirewall = true;
+    settings = {
+      PermitRootLogin = "no";
+      # Temporary. Set this to false once key login works on every host.
+      PasswordAuthentication = true;
+      KbdInteractiveAuthentication = false;
+    };
   };
 
   # Let pcscd own the reader and use the OpenPGP authentication subkey for SSH.
