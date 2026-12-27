@@ -4,14 +4,19 @@
   imports = [ ./hardware-configuration.nix ];
 
   boot = {
-    loader.grub = {
-      enable = true;
-      device = "/dev/sda";
-      efiSupport = false;
-      configurationLimit = 10;
+    loader = {
+      grub.enable = false;
+      systemd-boot = {
+        enable = true;
+        configurationLimit = 10;
+      };
+      efi = {
+        efiSysMountPoint = "/efi";
+        # CrabEFI can boot EFI/BOOT/BOOTX64.EFI without a persistent BootOrder.
+        canTouchEfiVariables = false;
+      };
+      timeout = 3;
     };
-
-    loader.timeout = 3;
     kernelPackages = pkgs.linuxPackages_latest;
   };
 

@@ -19,7 +19,8 @@ git fsck --full
 - **home-pc** 由 Fedora 维护受信 systemd-boot。确认 ESP 在 `/efi`，XBOOTLDR 在 `/boot`。按[签名和恢复流程](../modules/secure-boot/README.md)从受控离线备份恢复 db 密钥与证书，核对指纹和访问权限。构建无需私钥，部署时才签名。不要把密钥或固件变量复制给其他机器。
 - **work-pc** 检查 WPCROOT、WPCBOOT、WPCDATA、ESP 和 Windows 数据盘。团队共享按需挂到 `/mnt/team`，需单独提供 root 独占的 `/etc/team-nas.credentials`。确认本地 UID/GID 与挂载选项匹配。CIFS 工具由文件系统模块提供。
 - **work-vm** 在宿主机开放 Downloads 共享，检查来宾的用户和组编号。不要把共享目录当成本地备份。需要 YubiKey 时把 USB 设备连接到来宾系统。
-- **ThinkPad** 逐台核实 BIOS 或 UEFI、启动设备和根分区。X61 的 GRUB 目标是整盘，X230 的休眠目标与磁盘交换共用[同一个 UUID](../hosts/thinkpad-x230/hardware-configuration.nix)。只有 X230 为 LocalSend 打开 TCP/UDP 53317。
+- **X61** 使用 CrabEFI 和 systemd-boot。首次安装前确认内置 SSD 的 EFI 分区 `5992-4D2D` 已挂载到 `/efi`。使用 `sudo nixos-rebuild boot --install-bootloader --flake .#thinkpad-x61` 安装引导器，检查 `/efi/EFI/BOOT/BOOTX64.EFI` 及默认启动项。保留救援 U 盘，直到确认可以从内置盘独立启动。
+- **X230** 的休眠目标与磁盘交换共用[同一个 UUID](../hosts/thinkpad-x230/hardware-configuration.nix)。只有 X230 为 LocalSend 打开 TCP/UDP 53317。
 
 ## 账户与服务
 

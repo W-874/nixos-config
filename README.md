@@ -9,7 +9,7 @@
 | [work-vm](hosts/work-vm) | VMware 客户端、Downloads 共享、最新内核 |
 | [thinkpad-x230](hosts/thinkpad-x230) | ext4、磁盘交换与恢复设备、最新内核、LocalSend 入站规则 |
 | [thinkpad-x280](hosts/thinkpad-x280) | Btrfs、Intel 媒体驱动、温控 |
-| [thinkpad-x61](hosts/thinkpad-x61) | BIOS GRUB、最新内核、LZ4 ZRAM、本机编译并发限制 |
+| [thinkpad-x61](hosts/thinkpad-x61) | CrabEFI、systemd-boot、最新内核、LZ4 ZRAM、本机编译并发限制 |
 
 ## 经常修改的地方
 

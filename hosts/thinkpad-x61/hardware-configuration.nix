@@ -29,5 +29,16 @@ in
     "/nix" = btrfs "@nix";
     "/var/log" = btrfs "@log";
     "/.snapshots" = btrfs "@snapshots";
+
+    "/efi" = {
+      device = "/dev/disk/by-uuid/5992-4D2D";
+      fsType = "vfat";
+      options = [
+        "umask=0077"
+        "nosuid"
+        "nodev"
+        "noexec"
+      ];
+    };
   };
 }
