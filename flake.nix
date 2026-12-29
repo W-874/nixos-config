@@ -26,6 +26,7 @@
       url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    nix-kernels.url = "github:W-874/nix-kernels/2af1d54792341ea014cfc293ffa17923bd2ddf1b";
   };
 
   outputs =
@@ -67,6 +68,7 @@
               home-manager.extraSpecialArgs = { inherit ses; };
             }
           ];
+	  specialArgs = { inherit inputs; };
         };
 
       nixosConfigurations = lib.mapAttrs mkHost hosts;
