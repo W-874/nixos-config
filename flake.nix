@@ -68,7 +68,7 @@
               home-manager.extraSpecialArgs = { inherit ses; };
             }
           ];
-	  specialArgs = { inherit inputs; };
+          specialArgs = { inherit inputs; };
         };
 
       nixosConfigurations = lib.mapAttrs mkHost hosts;

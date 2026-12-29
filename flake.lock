@@ -62,6 +62,25 @@
         "url": "https://github.com/niri-wm/niri.git"
       }
     },
+    "nix-kernels": {
+      "inputs": {
+        "nixpkgs": "nixpkgs_2"
+      },
+      "locked": {
+        "lastModified": 1798450216,
+        "narHash": "sha256-w2M9F8lrqJxMMScQKTLJ6IqcXYY8UwqeXeCzjAKEYgQ=",
+        "owner": "W-874",
+        "repo": "nix-kernels",
+        "rev": "2af1d54792341ea014cfc293ffa17923bd2ddf1b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "W-874",
+        "repo": "nix-kernels",
+        "rev": "2af1d54792341ea014cfc293ffa17923bd2ddf1b",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1798352418,
@@ -110,11 +129,28 @@
         "type": "github"
       }
     },
+    "nixpkgs_2": {
+      "locked": {
+        "lastModified": 1798271609,
+        "narHash": "sha256-RyqXT19cGiIB62mtaHsO+FqelbvC+LbF0q211xQyCxY=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "08188e72276848880a783b2a36619fe3766f3173",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "home-manager": "home-manager",
         "linuxqq-wayland-fix": "linuxqq-wayland-fix",
         "niri": "niri",
+        "nix-kernels": "nix-kernels",
         "nixpkgs": "nixpkgs",
         "nixpkgs-master": "nixpkgs-master",
         "nixpkgs-unstable": "nixpkgs-unstable",
