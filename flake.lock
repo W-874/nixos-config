@@ -28,16 +28,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1798201336,
-        "narHash": "sha256-+vMMqDnqjkicSRoQ9UIwL/U4oDcYhTWWyjphv+QA9lE=",
-        "owner": "yigexuanmu",
-        "repo": "linuxqq-wayland-fix-nix",
-        "rev": "d33a2ad8ba51855df0780592d523893d3c11cc51",
+        "lastModified": 1798357366,
+        "narHash": "sha256-F9QCH9eBa+k9T3B92wnRFOkVaenUJtuyHJAfJ/34QkI=",
+        "owner": "SHORiN-KiWATA",
+        "repo": "linuxqq-wayland-fix",
+        "rev": "0d006571b08ed89f9cdb21afd9d7705754267c03",
         "type": "github"
       },
       "original": {
-        "owner": "yigexuanmu",
-        "repo": "linuxqq-wayland-fix-nix",
+        "owner": "SHORiN-KiWATA",
+        "repo": "linuxqq-wayland-fix",
         "type": "github"
       }
     },

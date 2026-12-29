@@ -2,7 +2,11 @@
 
 {
   programs = {
-    linuxqq-wayland-fix.enable = true;
+    linuxqq-wayland-fix = {
+      enable = true;
+      # Keep QQ independent of the launcher's default package and bundled plugins.
+      qq = pkgs.qq;
+    };
     _1password-gui.enable = true;
     localsend = {
       enable = true;

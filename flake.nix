@@ -13,7 +13,7 @@
     };
 
     linuxqq-wayland-fix = {
-      url = "github:yigexuanmu/linuxqq-wayland-fix-nix";
+      url = "github:SHORiN-KiWATA/linuxqq-wayland-fix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
