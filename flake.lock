@@ -28,16 +28,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1798357366,
-        "narHash": "sha256-F9QCH9eBa+k9T3B92wnRFOkVaenUJtuyHJAfJ/34QkI=",
-        "owner": "SHORiN-KiWATA",
-        "repo": "linuxqq-wayland-fix",
-        "rev": "0d006571b08ed89f9cdb21afd9d7705754267c03",
+        "lastModified": 1798201336,
+        "narHash": "sha256-+vMMqDnqjkicSRoQ9UIwL/U4oDcYhTWWyjphv+QA9lE=",
+        "owner": "yigexuanmu",
+        "repo": "linuxqq-wayland-fix-nix",
+        "rev": "d33a2ad8ba51855df0780592d523893d3c11cc51",
         "type": "github"
       },
       "original": {
-        "owner": "SHORiN-KiWATA",
-        "repo": "linuxqq-wayland-fix",
+        "owner": "yigexuanmu",
+        "repo": "linuxqq-wayland-fix-nix",
         "type": "github"
       }
     },
@@ -48,11 +48,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798291244,
-        "narHash": "sha256-SQlTKDWJL3cQd9TWQCt2bkCI8V8WsCnc9tdD/CWl3ao=",
+        "lastModified": 1798475866,
+        "narHash": "sha256-gbKgbsXiACEQQ1cqUBHCW8TIKU1BEzsU+4UY0TLFK5E=",
         "ref": "main",
-        "rev": "d6754e6ceac9fcbb19c7fd573799d457400b2a3e",
-        "revCount": 3171,
+        "rev": "3a0642fb493f66083c593bc0ec578437168b7550",
+        "revCount": 3172,
         "type": "git",
         "url": "https://github.com/niri-wm/niri.git"
       },
@@ -64,7 +64,7 @@
     },
     "nix-kernels": {
       "inputs": {
-        "nixpkgs": "nixpkgs_2"
+        "nixpkgs": "nixpkgs"
       },
       "locked": {
         "lastModified": 1798450216,
@@ -83,27 +83,27 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1798352418,
-        "narHash": "sha256-HyxoX4B6qSi9OVwY6Pu7vbnonVWqjkEUvfUGelIZ3W8=",
+        "lastModified": 1798271609,
+        "narHash": "sha256-RyqXT19cGiIB62mtaHsO+FqelbvC+LbF0q211xQyCxY=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "6aa7b2cef3e53e8098d6f01a7dc8f54b350f4957",
+        "rev": "08188e72276848880a783b2a36619fe3766f3173",
         "type": "github"
       },
       "original": {
         "owner": "NixOS",
-        "ref": "nixos-26.11",
+        "ref": "nixos-unstable",
         "repo": "nixpkgs",
         "type": "github"
       }
     },
     "nixpkgs-master": {
       "locked": {
-        "lastModified": 1798442208,
-        "narHash": "sha256-sHixkP78hPEQqEwlx4kkyCGrsXYbwXX3Da8MiSD4bTA=",
+        "lastModified": 1798508147,
+        "narHash": "sha256-M+N94rRWYzjMpFuPFSNrhIrYLLqNp0lAdVYS/oFtmH0=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "9ed74b9b62525ea73c61659585468a44d83400a0",
+        "rev": "3c5dff45bcb5c3fa1e0406310c43f43ba0f3ff28",
         "type": "github"
       },
       "original": {
@@ -131,16 +131,16 @@
     },
     "nixpkgs_2": {
       "locked": {
-        "lastModified": 1798271609,
-        "narHash": "sha256-RyqXT19cGiIB62mtaHsO+FqelbvC+LbF0q211xQyCxY=",
+        "lastModified": 1798433153,
+        "narHash": "sha256-QrYslaqZivGIsnmrhSal4Jb/S4zR0DQvNH4F2uDWxG0=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "08188e72276848880a783b2a36619fe3766f3173",
+        "rev": "c0e0185d28c3e3e945c9a937dc59cc1f7ea5c684",
         "type": "github"
       },
       "original": {
         "owner": "NixOS",
-        "ref": "nixos-unstable",
+        "ref": "nixos-26.11",
         "repo": "nixpkgs",
         "type": "github"
       }
@@ -151,7 +151,7 @@
         "linuxqq-wayland-fix": "linuxqq-wayland-fix",
         "niri": "niri",
         "nix-kernels": "nix-kernels",
-        "nixpkgs": "nixpkgs",
+        "nixpkgs": "nixpkgs_2",
         "nixpkgs-master": "nixpkgs-master",
         "nixpkgs-unstable": "nixpkgs-unstable",
         "ses": "ses"

@@ -19,8 +19,8 @@ let
   };
 
   exceptions = {
-    chatgpt = "master";
-    codex = "master";
+    chatgpt = "unstable";
+    codex = "unstable";
     antigravity-hub = "master";
     antigravity-ide = "master";
     antigravity-cli = "master";
