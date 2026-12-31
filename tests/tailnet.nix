@@ -30,10 +30,12 @@ let
     ) "${name}: LAN SSH changed";
     if !c.workstation.tailnet.enable then
       !ts.enable
+      && !(c.environment.etc ? "sparkle-tailnet-dns")
       && !(fw.interfaces ? tailscale0)
       && !(lib.hasInfix "--connect" c.programs.ssh.extraConfig)
     else
       ts.enable
+      && (c.environment.etc ? "sparkle-tailnet-dns")
       && ts.openFirewall
       && ts.disableTaildrop
       && ts.useRoutingFeatures == "none"

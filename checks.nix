@@ -98,6 +98,7 @@ let
 in
 {
   # Keep flake show cheap. Flake check forces the derivation even with --no-build.
+  sparkle-dns = import ./tests/sparkle-dns.nix { inherit pkgs; };
   tailnet = import ./tests/tailnet.nix { inherit lib pkgs nixosConfigurations; };
 
   consistency = pkgs.runCommandLocal "workstation-consistency" { } (

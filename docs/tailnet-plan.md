@@ -54,6 +54,8 @@ test -f hosts/$h/configuration.nix; or echo 请停止并核对主机名
 nix flake check --no-update-lock-file
 sudo nixos-rebuild test --flake ".#$h"
 systemctl status tailscaled tailscaled-set --no-pager
+# 使用 Sparkle 时先完整启动新版，按下方共存章节验证 DNS
+getent ahostsv4 controlplane.tailscale.com
 sudo tailscale up --accept-dns=false --accept-routes=false --ssh=false
 tailscale ip
 tailscale serve status
@@ -166,7 +168,40 @@ Host work-pc
   PreferredAuthentications publickey
 ```
 
-本次 work-pc 快照中 NetworkManager 启用，systemd-resolved 未运行，Sparkle 通过受限 wrapper 授予 Mihomo TUN 能力。运行配置为 gVisor、any:53 劫持、Fake-IP 198.18.0.1/16。IPv4 优先级 9000–9010 使用表 2022，默认路由经 mihomo，IPv6 当时只有 local/main。尚无 tailscale0。不要把这份快照当成其他电脑的结果。
+### Sparkle 与 Tailscale 首次登录
+
+work-pc 的首次登录曾长时间没有登录链接。Mihomo 1.19.34 启用了 TUN、Fake-IP 和 DNS 劫持，Sparkle 的 `controlDns: true` 使它从 `mihomo.yaml` 管理 DNS。系统当时把 controlplane.tailscale.com 解析为池内的 198.18.2.222。普通 curl 进入 Mihomo，内核能将这个合成地址还原成域名。tailscaled 的 HTTPS 套接字带有 `0x80000` 标记，SYN 经物理网卡发往合成地址，连接超时。普通 curl 成功不能验证这条路径。
+
+| work-pc 观察到的优先级 | 实际作用 |
+| --- | --- |
+| 5210、5230、5250 | 匹配 0x80000/0xff0000，依次查 main、default，均未命中则 unreachable |
+| 5270 | 查询 Tailscale 表 52 |
+| 9000–9010 | Mihomo 策略路由，包括查表 2022 |
+
+**自动部署。** 启用公共 tailnet 模块并安装仓库的 Sparkle 后，NixOS 提供 `/etc/sparkle-tailnet-dns`。系统激活本身不写正在运行的 GUI 配置。请完全退出旧的 Sparkle（含托盘），再从新系统启动。新装机器照常首次启动即可。单实例主进程先生成完整默认文件，再在迁移、缓存及生成运行配置之前同步。无需安装额外工具、手改订阅或添加 JS 覆写。此启动集成仅适用于仓库打包的版本，注意旧自启动项是否固定在旧 store 路径。
+
+[域名声明](../pkgs/sparkle-tailnet-dns.nix)和[同步工具](../scripts/sparkle_dns.py)只管理 `mihomo.yaml` 的 `dns.fake-ip-filter`。默认 blacklist 保留原顺序，补齐 `+.tailscale.com`、`+.tailscale.io` 和 `+.ts.net`。rule 模式将对应的 `DOMAIN-SUFFIX,…,real-ip` 提到最前，避免被 MATCH 或更宽规则截获。whitelist 语义相反，工具提示并跳过。关闭 controlDns、关闭 DNS、redir-host 时不改变模式或订阅。此时应由实际 DNS 管理者确认控制面能得到真实地址。参见 [Mihomo 的 DNS 规则](https://wiki.metacubex.one/config/dns/#fake-ip-filter-mode)。
+
+不接管配置目录，不编辑自动生成的 `work/config.yaml`。内容无变化时不写盘；需要修改时加锁、核对无关配置语义并在同目录原子替换，保留属主、组和权限。解析失败或文件变动时不覆盖原文件。YAML 重新序列化可能改变排版。GUI 缓存从修复后的配置加载，正常退出及订阅更新沿用该配置。若用户手动改动 DNS 或恢复旧备份，下一次完整启动再核对，无轮询。回滚系统不会移除已经写入的条目；确需撤销时先停用同步并退出 GUI，再根据自己的备份仅撤销新增条目。
+
+**只读验收。** 先用普通用户运行，下列命令不会发起登录。未登录时 doctor 会先检查 DNS，再报告登录状态。示例查询所有 IPv4 答案，实际地址会变化，不要写死。
+
+```fish
+getent ahostsv4 controlplane.tailscale.com
+ip rule
+for addr in (getent ahostsv4 controlplane.tailscale.com | awk '{print $1}' | sort -u)
+    ip route get $addr
+    ip route get $addr mark 0x80000
+end
+tailscale status
+tailnet-doctor
+```
+
+在 work-pc 的默认模式下，persistent 和 runtime 均应显示 filters=OK。检查 controlplane、login、log 三个域名的答复均在当前 Fake-IP 池外，带标记路由应有可用出口。表 52 用于对等流量，外层控制连接不应再次进入 tailscale0。应用未运行时磁盘上的 runtime 可能是旧快照。不要公开完整配置和状态输出。
+
+**恢复。** 若持久配置已正确而运行配置缺规则，先完整退出再启动新版 Sparkle，等待内核重载并复查。若 YAML 损坏，退出后本地修复或从可信备份恢复。只在 Sparkle 已完全退出时可用普通用户手动执行 `/etc/sparkle-tailnet-dns sync "$HOME/.config/sparkle"`（自定义 XDG 路径按实际调整）。如果 DNS 已恢复而首次登录仍卡住，保留本地通道，确认允许中断后再手动重启 tailscaled 并重试首次登录。已认证且正常的节点无需重新登录。不要清空缓存、改 fwmark、删路由、关闭 TUN 或绕过公司策略。
+
+### 其余网络检查
 
 ```fish
 tailnet-doctor

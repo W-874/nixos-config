@@ -1,7 +1,16 @@
-{ pkgs, username, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  username,
+  ...
+}:
 
 {
   environment.systemPackages = [ pkgs.sparkle ];
+  environment.etc."sparkle-tailnet-dns" = lib.mkIf config.workstation.tailnet.enable {
+    source = lib.getExe (import ../pkgs/sparkle-tailnet-dns.nix { inherit pkgs; });
+  };
 
   users.groups.sparkle-tun.members = [ username ];
   security.wrappers.sparkle-mihomo = {

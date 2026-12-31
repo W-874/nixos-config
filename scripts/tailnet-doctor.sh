@@ -9,6 +9,11 @@ if [[ ${1-} == --connect && $# == 3 && $3 == 22 ]]; then
 fi
 [[ $# == 0 || ( $# == 1 && $1 =~ ^[a-zA-Z0-9][a-zA-Z0-9-]*$ ) ]] ||
   fail "usage: tailnet-doctor [host]"
+# Check DNS even when a control-plane timeout prevents the first login.
+dns_result=0
+if ! $connect && [[ -x /etc/sparkle-tailnet-dns ]]; then
+  /etc/sparkle-tailnet-dns doctor || dns_result=$?
+fi
 systemctl is-active --quiet tailscaled || fail "tailscaled inactive"
 status=$(tailscale status --json 2>/dev/null) || fail "status unavailable"
 jq -e '.BackendState == "Running"' <<<"$status" >/dev/null || fail "not logged in or stopped"
@@ -22,7 +27,7 @@ if ! $connect; then
   else
     echo "preferences unavailable"
   fi
-  [[ $# == 1 ]] || exit 0
+  [[ $# == 1 ]] || exit "$dns_result"
 fi
 
 # Use the control-plane DNS label, never a local DNS or Fake-IP fallback.
@@ -49,3 +54,4 @@ awk '/ via / { path = /via DERP/ ? "DERP" : "non-DERP (normally direct)" }
 ssh-keyscan -T 5 -t ed25519,rsa,ecdsa "$dst" 2>/dev/null | grep -E '^[^ ]+ (ssh-|ecdsa-)' >/dev/null ||
   fail "no SSH host key on TCP 22"
 echo "SSH responds (identity and login unverified)"
+exit "$dns_result"
