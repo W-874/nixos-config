@@ -11,6 +11,7 @@ in
     ./i18n.nix
     ./sparkle.nix
     ./security.nix
+    ./tailnet.nix
   ];
 
   _module.args = { inherit username; };

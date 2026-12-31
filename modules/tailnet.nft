@@ -1,0 +1,17 @@
+# Atomic reload. Independent of the order of ts-input and nixos-fw.
+destroy table inet workstation_tailnet
+table inet workstation_tailnet {
+  chain input {
+    type filter hook input priority filter - 10; policy accept;
+    iifname != "tailscale0" return
+    ct state established,related return
+    ip saddr 100.64.0.0/10 tcp dport 22 return
+    ip6 saddr fd7a:115c:a1e0::/48 tcp dport 22 return
+    drop
+  }
+  chain forward {
+    type filter hook forward priority filter - 10; policy accept;
+    iifname "tailscale0" drop
+    oifname "tailscale0" drop
+  }
+}

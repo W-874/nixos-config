@@ -1,4 +1,6 @@
 {
+  workstation.tailnet.enable = true;
+
   imports = [
     ./hardware-configuration.nix
     ../../modules/hardware/nvidia.nix

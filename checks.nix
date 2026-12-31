@@ -52,7 +52,7 @@ let
     ) "${name}: duplicate application declaration";
     {
       inherit (user.home) username;
-      systemPackages = map toString declared;
+      systemPackages = map toString (lib.filter (p: p.name != "tailnet-doctor") declared);
       basePackages = map toString base;
       systemPrograms = map programId programs;
       steamPackages = map toString (
@@ -98,6 +98,8 @@ let
 in
 {
   # Keep flake show cheap. Flake check forces the derivation even with --no-build.
+  tailnet = import ./tests/tailnet.nix { inherit lib pkgs nixosConfigurations; };
+
   consistency = pkgs.runCommandLocal "workstation-consistency" { } (
     assert lib.assertMsg (names != [ ]) "No hosts discovered";
     assert lib.all checkHost names;

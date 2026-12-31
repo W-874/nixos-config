@@ -68,7 +68,12 @@
               home-manager.extraSpecialArgs = { inherit ses; };
             }
           ];
-          specialArgs = { inherit inputs; };
+          specialArgs = {
+            inherit inputs;
+            hostNames = lib.attrNames (
+              lib.filterAttrs (_: h: h.config.workstation.tailnet.enable) nixosConfigurations
+            );
+          };
         };
 
       nixosConfigurations = lib.mapAttrs mkHost hosts;
@@ -100,6 +105,7 @@
       ) templates;
 
       packages.${system} = {
+        tailnet-vm = import ./tests/tailnet-vm.nix { inherit pkgs; };
         inherit (pkgs)
           firefox
           blender

@@ -1,0 +1,18 @@
+{
+  "tagOwners": { "tag:computer": ["autogroup:admin"], "tag:unprivileged": ["autogroup:admin"] },
+  "acls": [],
+  "grants": [
+    { "src": ["tag:computer"], "dst": ["tag:computer"], "ip": ["tcp:22"] }
+  ],
+  "ssh": [],
+  "tests": [
+    {
+      "src": "tag:computer",
+      "proto": "tcp",
+      "accept": ["tag:computer:22"],
+      "deny": ["tag:computer:80", "tag:computer:443", "tag:computer:3389"]
+    },
+    { "src": "tag:computer", "proto": "udp", "deny": ["tag:computer:22"] },
+    { "src": "tag:unprivileged", "deny": ["tag:computer:22"] }
+  ]
+}

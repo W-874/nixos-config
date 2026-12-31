@@ -1,6 +1,8 @@
 { pkgs, ... }:
 
 {
+  workstation.tailnet.enable = true;
+
   imports = [ ./hardware-configuration.nix ];
 
   boot.loader.systemd-boot.enable = true;

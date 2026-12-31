@@ -146,7 +146,6 @@ gpg --import ~/yubikey-public/public.asc
 gpg --card-status
 gpg -K --with-subkey-fingerprint
 ssh-add -l
-ssh-add -T ~/yubikey-public/yubikey.pub
 ```
 
 卡上子密钥应显示为 `ssb>`。如果当前机器已有同一份私钥，导入公钥不会把它变成卡存根。先在只有公钥的另一台机器验证。用下面的命令验证指定签名子密钥和 GitHub SSH 登录。GitHub 测试需要已登记对应 SSH 公钥，首次连接需核对主机指纹。已有身份且公钥指纹一致时无需重新登记。
@@ -157,6 +156,6 @@ echo yubikey-test | gpg --local-user "$SIGN!" --clearsign | gpg --verify
 ssh -o IdentitiesOnly=yes -i ~/yubikey-public/yubikey.pub -T git@github.com
 ```
 
-拔卡后重试 `ssh-add -T` 和签名，应失败或要求插卡。仍然成功时检查本机是否有相同私钥或使用了其他代理。写卡不会删除现有的 `~/.ssh/id_ed25519` 或其他密钥环里的原件。保留恢复途径，验证完成前不要删除旧密钥。
+部分 gpg-agent 版本与 `ssh-add -T` 存在兼容性问题。按[逐卡验证](tailnet-plan.md#逐卡验证)使用 SSH 认证子密钥签名并验签。拔卡后换新挑战重新签名，应失败或要求插卡。仍然成功时检查本机是否有相同私钥或使用了其他代理。写卡不会删除现有的 `~/.ssh/id_ed25519` 或其他密钥环里的原件。保留恢复途径，验证完成前不要删除旧密钥。
 
 若读卡器被占用，关闭其他读卡应用，运行 `gpgconf --kill scdaemon` 再试 `ykman openpgp info` 和 `gpg --card-status`。若 SSH 找不到卡，先核对第 1 节两个 socket 路径，确保没有沿用旧会话或 SSH 转发的代理。更多说明见 [Yubico 的 OpenPGP SSH 指南](https://developers.yubico.com/PGP/SSH_authentication/)。

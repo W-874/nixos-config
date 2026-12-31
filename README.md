@@ -11,6 +11,8 @@
 | [thinkpad-x280](hosts/thinkpad-x280) | Btrfs、Intel 媒体驱动、温控 |
 | [thinkpad-x61](hosts/thinkpad-x61) | CrabEFI、systemd-boot、最新内核、LZ4 ZRAM、本机编译并发限制 |
 
+计算机互联、设备审批、YubiKey 授权、代理共存和远程部署见 [Tailscale 与 OpenSSH 操作手册](docs/tailnet-plan.md)。
+
 ## 经常修改的地方
 
 | 要做的事 | 入口 |

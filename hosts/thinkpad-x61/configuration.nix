@@ -1,6 +1,8 @@
 { pkgs, username, ... }:
 
 {
+  workstation.tailnet.enable = true;
+
   imports = [ ./hardware-configuration.nix ];
 
   boot = {
